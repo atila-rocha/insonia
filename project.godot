@@ -15,6 +15,10 @@ run/main_scene="res://Cenas/Personagem/jogador.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+ConfiguracoesGlobais="*res://Scripts/configuracoes_globais.gd"
+
 [display]
 
 window/stretch/mode="canvas_items"
