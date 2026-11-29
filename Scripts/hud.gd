@@ -4,8 +4,9 @@ extends CanvasLayer
 ## quando a cena do personagem for trocada.
 @export var quantidade_comida: int = 3
 
-@onready var barra_vida: Control = $Interface/Vida/BarraVida
+@onready var barra_vida: Control = $Interface/MarginContainer/Linha/BarraVida
 @onready var texto_comida: Label = $Interface/Comida/Quantidade
+@onready var power_ups: Control = $Interface/MarginContainer2/PowerUps
 
 var _jogador: Node
 
@@ -13,6 +14,12 @@ var _jogador: Node
 func _ready() -> void:
 	texto_comida.text = "COMIDA: x%d" % quantidade_comida
 	call_deferred("conectar_jogador")
+	call_deferred("_esconder_power_ups_apos_tempo")
+
+
+func _esconder_power_ups_apos_tempo() -> void:
+	await get_tree().create_timer(10.0).timeout
+	power_ups.visible = false
 
 
 func conectar_jogador() -> void:

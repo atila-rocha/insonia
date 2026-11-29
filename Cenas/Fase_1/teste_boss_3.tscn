@@ -27,12 +27,15 @@ position = Vector2(154, 212)
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1124561331]
 
 [node name="BarraVidaBoss" parent="HUD" unique_id=2096360659 instance=ExtResource("4_barra")]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 316.0
-offset_top = 24.0
-offset_right = 836.0
-offset_bottom = 70.0
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -48.0
+offset_right = 260.0
+offset_bottom = -20.0
 
 [node name="Boss3" parent="." unique_id=704822685 instance=ExtResource("2_boss")]
 position = Vector2(143.99982, 545)

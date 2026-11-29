@@ -36,9 +36,12 @@ zoom = Vector2(1, 1)
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1372542837]
 
 [node name="BarraVidaBoss" parent="HUD" unique_id=1896816379 instance=ExtResource("4_barra")]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 316.0
-offset_top = 24.0
-offset_right = 836.0
-offset_bottom = 70.0
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -48.0
+offset_right = 260.0
+offset_bottom = -20.0
