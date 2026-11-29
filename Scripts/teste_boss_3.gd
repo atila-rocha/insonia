@@ -33,3 +33,13 @@ func _ao_game_over_jogador() -> void:
 
 func _on_boss_vida_alterada(atual: int, maxima: int) -> void:
 	barra_vida_boss.definir_vida(atual, maxima)
+	if atual <= 0:
+		_ao_vitoria_boss()
+
+
+func _ao_vitoria_boss() -> void:
+	# Garante que a câmera da arena esteja ativa antes de mostrar o overlay.
+	camera_arena.make_current()
+
+	var overlay := preload("res://Cenas/UI_extras/vitoria.tscn").instantiate()
+	add_child(overlay)

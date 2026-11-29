@@ -29,6 +29,7 @@ var _tempo: float = 0.0
 var _msg_iniciado: bool = false
 var _btn_iniciado: bool = false
 var _foco_grabado: bool = false
+var _arvore: SceneTree
 
 
 func _ready() -> void:
@@ -50,6 +51,14 @@ func _ready() -> void:
 
 	btn_recomecar.pressed.connect(_ao_recomecar)
 	btn_sair.pressed.connect(_ao_sair)
+
+	# Pausa o jogo de fundo: chefes, inimigos, jogador, etc. ficam parados
+	# enquanto a tela de game over está visível. Este overlay usa
+	# process_mode = ALWAYS, então continua animando mesmo com a árvore
+	# pausada.
+	_arvore = get_tree()
+	_arvore.paused = true
+	tree_exited.connect(_ao_tree_exited)
 
 	_ativo = true
 
@@ -124,6 +133,14 @@ func _ao_recomecar() -> void:
 func _ao_sair() -> void:
 	sair.emit()
 	get_tree().change_scene_to_file(CAMINHO_MENU)
+
+
+func _ao_tree_exited() -> void:
+	# Despausa o jogo se a tela sair da árvore sem mudar de cena. Se a cena
+	# foi trocada (change_scene_to_file / reload_current_scene), a árvore é
+	# recriada e isso não tem efeito.
+	if _arvore != null:
+		_arvore.paused = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
