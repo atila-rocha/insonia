@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="1_jogador"]
+[ext_resource type="PackedScene" path="res://Cenas/Bosses/boss_5.tscn" id="2_boss"]
+[ext_resource type="Script" path="res://Scripts/teste_boss_5.gd" id="3_script"]
+[ext_resource type="PackedScene" path="res://Cenas/UI_extras/barra_vida_boss.tscn" id="4_barra"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
+size = Vector2(2000, 100)
+
+[node name="TesteBoss5" type="Node2D"]
+script = ExtResource("3_script")
+
+[node name="Chao" type="StaticBody2D" parent="."]
+position = Vector2(628, 650)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chao"]
+shape = SubResource("RectangleShape2D_chao")
+
+[node name="Visual" type="Polygon2D" parent="Chao"]
+color = Color(0.4, 0.3, 0.2, 1)
+polygon = PackedVector2Array(-1000, -50, 1000, -50, 1000, 50, -1000, 50)
+
+[node name="Jogador" parent="." instance=ExtResource("1_jogador")]
+position = Vector2(150, 200)
+
+[node name="Boss5" parent="." instance=ExtResource("2_boss")]
+position = Vector2(850, 550)
+limite_esquerdo = 80.0
+limite_direito = 1070.0
+
+[node name="CameraArena" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+zoom = Vector2(1, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="BarraVidaBoss" parent="HUD" instance=ExtResource("4_barra")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 316.0
+offset_top = 24.0
+offset_right = 836.0
+offset_bottom = 70.0

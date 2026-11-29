@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://cptlwuw5x0pit"]
+
+[ext_resource type="Script" uid="uid://jxa0i2lop03n" path="res://Scripts/boss_5.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b0ggx0n4epgfq" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_02.png" id="10_it48b"]
+[ext_resource type="Texture2D" uid="uid://jcyr2g74ac63" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_03.png" id="11_w4jsc"]
+[ext_resource type="Texture2D" uid="uid://dnfmkf5gehbh3" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_04.png" id="12_gpv6d"]
+[ext_resource type="Texture2D" uid="uid://chjttk4fc4wlc" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_05.png" id="13_pccia"]
+[ext_resource type="Texture2D" uid="uid://bx242uu8edhtu" path="res://Sprite/Sprite ema/ataque/frames/passaro_ataque_01.png" id="14_atk01"]
+[ext_resource type="Texture2D" uid="uid://txbhhssthe7x" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_06.png" id="14_pdpk1"]
+[ext_resource type="Texture2D" uid="uid://bv26rp0mmprgf" path="res://Sprite/Sprite ema/ataque/frames/passaro_ataque_02.png" id="15_atk02"]
+[ext_resource type="Texture2D" uid="uid://dqv5f3mpw3nm3" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_07.png" id="15_npsr6"]
+[ext_resource type="Texture2D" uid="uid://o1d3jkykut8u" path="res://Sprite/Sprite ema/ataque/frames/passaro_ataque_03.png" id="16_atk03"]
+[ext_resource type="Texture2D" uid="uid://cm7862ufjgswu" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_08.png" id="16_phiwr"]
+[ext_resource type="Texture2D" uid="uid://7750yaq2y06o" path="res://Sprite/Sprite ema/ataque/frames/passaro_ataque_04.png" id="17_atk04"]
+[ext_resource type="Texture2D" uid="uid://bjef20t2f3x08" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_09.png" id="17_c8g3o"]
+[ext_resource type="Texture2D" uid="uid://c17fduvv6ogwq" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_10.png" id="18_6ap2u"]
+[ext_resource type="Texture2D" uid="uid://b35gmy4lmbbc8" path="res://Sprite/Sprite ema/ataque/frames/passaro_ataque_05.png" id="18_atk05"]
+[ext_resource type="Texture2D" uid="uid://bsfbchca3kakl" path="res://Sprite/Sprite ema/ataque/frames/passaro_ataque_06.png" id="19_atk06"]
+[ext_resource type="Texture2D" uid="uid://c1fr4ksad66jb" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_11.png" id="19_hmaxr"]
+[ext_resource type="Texture2D" uid="uid://uv37uimp65ls" path="res://Sprite/Sprite ema/ataque/frames/passaro_ataque_07.png" id="20_atk07"]
+[ext_resource type="Texture2D" uid="uid://gu5e1utkbnye" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_12.png" id="20_qr8ui"]
+[ext_resource type="Texture2D" uid="uid://op3yil7lu15n" path="res://Sprite/Sprite ema/ataque/frames/passaro_ataque_08.png" id="21_atk08"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ema_corpo"]
+size = Vector2(123, 104)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ema"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_atk01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_atk02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_atk03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_atk04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_atk05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_atk06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_atk07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_atk08")
+}],
+"loop": 1,
+"name": &"ataque",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_it48b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_w4jsc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_gpv6d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_pccia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_pdpk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_npsr6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_phiwr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_c8g3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_6ap2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_hmaxr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_qr8ui")
+}],
+"loop": 1,
+"name": &"correr",
+"speed": 14.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ema_dano"]
+size = Vector2(111, 70.5)
+
+[node name="boss_5" type="AnimatableBody2D" unique_id=1398015062]
+collision_layer = 4
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=654235852]
+position = Vector2(1.5, -2)
+shape = SubResource("RectangleShape2D_ema_corpo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2033517754]
+position = Vector2(-4.27981, -21.624996)
+scale = Vector2(0.5790465, 0.65297204)
+sprite_frames = SubResource("SpriteFrames_ema")
+animation = &"correr"
+frame_progress = 0.022146076
+
+[node name="AreaDano" type="Area2D" parent="." unique_id=146040446]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDano" unique_id=699605382]
+position = Vector2(1.5, 15.25)
+shape = SubResource("RectangleShape2D_ema_dano")

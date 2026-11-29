@@ -1,0 +1,170 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://Scripts/cutscene_boss_1.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="2_jogador"]
+[ext_resource type="Script" path="res://Scripts/pombo_decorativo.gd" id="3_pombo_script"]
+[ext_resource type="Texture2D" uid="uid://cuboduoocay1h" path="res://Sprite/S]prite pombo/Sprite_1/voar_01.png" id="4_voar01"]
+[ext_resource type="Texture2D" uid="uid://0qxcgr47pcei" path="res://Sprite/S]prite pombo/Sprite_1/voar_02.png" id="5_voar02"]
+[ext_resource type="Texture2D" uid="uid://b6mdrjs2ysaot" path="res://Sprite/S]prite pombo/Sprite_1/voar_03.png" id="6_voar03"]
+[ext_resource type="Texture2D" uid="uid://cbv6aw1eudlg2" path="res://Sprite/S]prite pombo/Sprite_1/voar_04.png" id="7_voar04"]
+[ext_resource type="Texture2D" uid="uid://ocqndoymner1" path="res://Sprite/S]prite pombo/Sprite_1/voar_05.png" id="8_voar05"]
+[ext_resource type="Texture2D" uid="uid://dg8ei8155286a" path="res://Sprite/S]prite pombo/Sprite_1/voar_06.png" id="9_voar06"]
+[ext_resource type="Texture2D" uid="uid://dgajvn4w43vqg" path="res://Sprite/S]prite pombo/Sprite_1/voar_07.png" id="10_voar07"]
+[ext_resource type="Texture2D" uid="uid://cq1jxnwjtyp02" path="res://Sprite/S]prite pombo/Sprite_1/voar_08.png" id="11_voar08"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
+size = Vector2(240, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pombo_decorativo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_voar01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_voar02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_voar03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_voar04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_voar05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_voar06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_voar07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_voar08")
+}],
+"loop": 1,
+"name": &"voando",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fala"]
+font_size = 22
+font_color = Color(0.95, 0.95, 0.95, 1)
+outline_size = 4
+outline_color = Color(0.05, 0.05, 0.07, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_continuar"]
+font_size = 14
+font_color = Color(0.75, 0.75, 0.78, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_caixa"]
+bg_color = Color(0.06, 0.07, 0.1, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.58, 0.55, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="CutsceneBoss1" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Fundo" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="ColorRect" type="ColorRect" parent="Fundo"]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.1176471, 0.1333333, 0.1882353, 1)
+
+[node name="ChaoInvisivel" type="StaticBody2D" parent="."]
+position = Vector2(500, 548)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChaoInvisivel"]
+shape = SubResource("RectangleShape2D_chao")
+
+[node name="Leo" parent="." instance=ExtResource("2_jogador")]
+position = Vector2(500, 400)
+
+[node name="Pombo1" type="AnimatedSprite2D" parent="."]
+position = Vector2(690, 493)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_pombo_decorativo")
+animation = &"voando"
+script = ExtResource("3_pombo_script")
+centro = Vector2(690, 493)
+raio = Vector2(80, 35)
+velocidade_orbita = 1.6
+fase_inicial = 0.0
+
+[node name="Pombo2" type="AnimatedSprite2D" parent="."]
+position = Vector2(690, 493)
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_pombo_decorativo")
+animation = &"voando"
+script = ExtResource("3_pombo_script")
+centro = Vector2(690, 470)
+raio = Vector2(60, 25)
+velocidade_orbita = 2.1
+fase_inicial = 2.1
+
+[node name="Pombo3" type="AnimatedSprite2D" parent="."]
+position = Vector2(690, 493)
+scale = Vector2(0.38, 0.38)
+sprite_frames = SubResource("SpriteFrames_pombo_decorativo")
+animation = &"voando"
+script = ExtResource("3_pombo_script")
+centro = Vector2(690, 520)
+raio = Vector2(100, 20)
+velocidade_orbita = 1.1
+fase_inicial = 4.2
+
+[node name="CameraCutscene" type="Camera2D" parent="."]
+position = Vector2(690, 460)
+zoom = Vector2(1.2, 1.2)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="CaixaDialogo" type="Panel" parent="HUD"]
+offset_left = 60.0
+offset_top = 480.0
+offset_right = 1092.0
+offset_bottom = 600.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_caixa")
+
+[node name="MargemDialogo" type="MarginContainer" parent="HUD/CaixaDialogo"]
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 1012.0
+offset_bottom = 106.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="Fala" type="Label" parent="HUD/CaixaDialogo/MargemDialogo"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_fala")
+autowrap_mode = 3
+
+[node name="Continuar" type="Label" parent="HUD/CaixaDialogo"]
+offset_left = 820.0
+offset_top = 92.0
+offset_right = 1012.0
+offset_bottom = 112.0
+text = "clique para continuar…"
+label_settings = SubResource("LabelSettings_continuar")
+horizontal_alignment = 2
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+mouse_filter = 2
