@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal vida_alterada(atual: int, maxima: int)
+
 const SPEED = 300.0
 const JUMP_VELOCITY = -530.0
 const VIDA_MAXIMA = 100
@@ -53,6 +55,10 @@ func _ready() -> void:
 
 	if has_node("BarraVida"):
 		$BarraVida.definir_vida_maxima(VIDA_MAXIMA)
+
+	# A HUD escuta este sinal para atualizar a sanidade sem substituir a
+	# barra flutuante usada pelo personagem na cena.
+	vida_alterada.emit(vida, VIDA_MAXIMA)
 
 
 func _physics_process(delta: float) -> void:
@@ -204,6 +210,7 @@ func receber_dano(dano: int) -> void:
 		return
 
 	vida = max(vida - dano, 0)
+	vida_alterada.emit(vida, VIDA_MAXIMA)
 	print("Vida do jogador: ", vida)
 
 	if has_node("BarraVida"):
@@ -215,6 +222,10 @@ func receber_dano(dano: int) -> void:
 		return
 
 	_ativar_invencibilidade()
+
+
+func obter_vida_maxima() -> int:
+	return VIDA_MAXIMA
 
 
 func _ativar_invencibilidade() -> void:
