@@ -193,7 +193,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bekt7"]
-size = Vector2(11, 39)
+size = Vector2(8, 48.5)
 
 [node name="Node2D2" type="Node2D" unique_id=1561455625]
 
@@ -201,13 +201,13 @@ size = Vector2(11, 39)
 script = ExtResource("1_k5ljr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=91408178]
-position = Vector2(172, 106)
-scale = Vector2(0.06648199, 0.12109272)
+position = Vector2(4.999999, -8.5939045)
+scale = Vector2(0.095563136, 0.18030326)
 sprite_frames = SubResource("SpriteFrames_vlew8")
-animation = &"run"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1795723956]
-position = Vector2(168.5, 105.5)
+position = Vector2(5, -5.75)
 shape = SubResource("RectangleShape2D_bekt7")
 
 [node name="Holofote" parent="CharacterBody2D" unique_id=1793825507 instance=ExtResource("3_j1gus")]
