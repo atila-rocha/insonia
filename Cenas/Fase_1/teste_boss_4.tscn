@@ -25,7 +25,7 @@ polygon = PackedVector2Array(-1000, -50, 1000, -50, 1000, 50, -1000, 50)
 position = Vector2(150, 200)
 
 [node name="CharacterBody2D" parent="Jogador"]
-mostrar_hud = false
+mostrar_hud = true
 
 [node name="Boss4" parent="." unique_id=482776230 instance=ExtResource("2_boss")]
 position = Vector2(850, 555)
@@ -44,6 +44,6 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -260.0
-offset_top = -48.0
+offset_top = -24.0
 offset_right = 260.0
-offset_bottom = -20.0
+offset_bottom = 0.0

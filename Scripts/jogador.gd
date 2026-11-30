@@ -1,4 +1,4 @@
-﻿extends CharacterBody2D
+extends CharacterBody2D
 
 signal vida_alterada(atual: int, maxima: int)
 signal game_over
@@ -49,6 +49,10 @@ var _mascara_colisao_original: int
 var _acao_em_andamento: bool = false
 var _escala_normal: Vector2
 
+# Tamanho (em pixels) da animação de referência — usado para que as outras
+# animações (pulo, corrida etc.) não apareçam maior/menor que o idle na tela.
+var _tamanho_referencia: Vector2
+
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
@@ -57,6 +61,16 @@ func _ready() -> void:
 	_camada_colisao_original = collision_layer
 	_mascara_colisao_original = collision_mask
 	_escala_normal = _sprite.scale
+
+	# Guarda o tamanho do frame de referência (idle) pra normalizar as outras animações.
+	if _sprite.sprite_frames and _sprite.sprite_frames.get_frame_count("idle") > 0:
+		var tex := _sprite.sprite_frames.get_frame_texture("idle", 0)
+		if tex:
+			_tamanho_referencia = Vector2(tex.get_width(), tex.get_height())
+
+	# Sempre que a animação muda, reajusta a escala para não encolher/alongar o sprite.
+	_sprite.animation_changed.connect(_normalizar_escala_animacao)
+	_normalizar_escala_animacao()
 
 	if has_node("BarraVida"):
 		$BarraVida.definir_vida_maxima(VIDA_MAXIMA)
@@ -142,6 +156,28 @@ func _tocar_animacao(nome: String) -> void:
 	_sprite.play(animacao_alvo)
 
 
+# Ajusta a scale do AnimatedSprite2D pra que a animacao atual ocupe o mesmo
+# tamanho visual da animacao de referencia (idle). Impede que o pulo, por
+# exemplo, apareca menor que o idle so porque seus frames sao menores.
+func _normalizar_escala_animacao() -> void:
+
+	var frames := _sprite.sprite_frames
+	if frames == null or _tamanho_referencia == Vector2.ZERO:
+		return
+
+	var textura := frames.get_frame_texture(_sprite.animation, _sprite.frame)
+	if textura == null:
+		return
+
+	var tamanho_atual := Vector2(textura.get_width(), textura.get_height())
+	if tamanho_atual == Vector2.ZERO:
+		return
+
+	# Fator uniforme (com base na largura) pra nao distorcer o sprite.
+	var fator := _tamanho_referencia.x / tamanho_atual.x
+	_sprite.scale = _escala_normal * Vector2(fator, fator)
+
+
 # Toca uma animaÃ§Ã£o de aÃ§Ã£o (que nÃ£o deve ser interrompida pelo idle/run/jump
 # atÃ© terminar sozinha) â€” usada no arremesso vertical.
 func _tocar_animacao_acao(nome: String) -> void:
@@ -149,9 +185,6 @@ func _tocar_animacao_acao(nome: String) -> void:
 		return
 
 	_acao_em_andamento = true
-
-	if nome == "arremesso_vertical":
-		_sprite.scale = escala_arremesso_vertical
 
 	_sprite.play(nome)
 	_sprite.animation_finished.connect(_on_animacao_acao_concluida, CONNECT_ONE_SHOT)
@@ -176,6 +209,10 @@ func _verificar_pulo_em_inimigo() -> void:
 				# cima do inimigo â€” fica mais parecido com o pulo do Mario.
 				velocity.y = JUMP_VELOCITY * 0.5
 
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("skill"):
+		arremessar()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("skill"):
@@ -286,5 +323,3 @@ func definir_descanso(ativo: bool) -> void:
 	else:
 		visible = true
 		set_physics_process(true)
-
-
