@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d01tdolmknu05"]
+
+[ext_resource type="Script" uid="uid://vjmmjdro33sq" path="res://Scripts/escada.gd" id="1_btxjx"]
+[ext_resource type="Texture2D" uid="uid://b5qrm63t5yqjm" path="res://Sprite/Sprites do Jogo/Sprite da escada universal.png.png" id="2_urvxu"]
+[ext_resource type="FontFile" uid="uid://dil1pdfoc2klx" path="res://Assets/Fonts/Tiny5/Tiny5-VariableFont_BLED,JITT,ROND,wdth,wght.ttf" id="3_n24xm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piedb"]
+size = Vector2(38, 226)
+
+[node name="Escada" type="Area2D" unique_id=1722730575]
+script = ExtResource("1_btxjx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2124075975]
+texture = ExtResource("2_urvxu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=686798470]
+shape = SubResource("RectangleShape2D_piedb")
+
+[node name="LabelInteragir" type="Label" parent="." unique_id=54813579]
+offset_left = -50.0
+offset_top = 12.0
+offset_right = 52.0
+offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("3_n24xm")
+text = "INTERAGIR (E)"
+
+[node name="PontoSaida" type="Marker2D" parent="." unique_id=1237923058]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

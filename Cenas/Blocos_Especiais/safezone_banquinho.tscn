@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://db1xcaogpjp3h"]
+
+[ext_resource type="Script" uid="uid://6qavjiiimmel" path="res://Scripts/safezone_banquinho.gd" id="1_jt0oq"]
+[ext_resource type="Texture2D" uid="uid://cdcg8r737wddd" path="res://Sprite/Sprites do Jogo/Sprite_do_poste_da_safezone.png.png" id="3_bvbtg"]
+[ext_resource type="Texture2D" uid="uid://bse8v0xocl88s" path="res://Sprite/Sprites do Jogo/Personagem_Sentado.png" id="4_jt0oq"]
+[ext_resource type="Texture2D" uid="uid://buic05wf0umxd" path="res://Sprite/Sprites do Jogo/Sprite_do_Banco_da_safezone.png.png" id="4_mxmhn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piedb"]
+size = Vector2(96, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_piedb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_jt0oq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Safezone_Banquinho" type="Area2D" unique_id=847104662]
+script = ExtResource("1_jt0oq")
+
+[node name="Sprite_Poste" type="Sprite2D" parent="." unique_id=242401922]
+position = Vector2(-40, -55.31249)
+scale = Vector2(0.20428012, 0.18212007)
+texture = ExtResource("3_bvbtg")
+
+[node name="CollisionShape2D_Banquinho" type="CollisionShape2D" parent="." unique_id=680060204]
+shape = SubResource("RectangleShape2D_piedb")
+
+[node name="LabelInteragir" type="Label" parent="." unique_id=536980816]
+offset_left = -71.0
+offset_top = -87.0
+offset_right = 76.0
+offset_bottom = -64.0
+size_flags_horizontal = 4
+text = "INTERAGIR/SAIR (E)"
+
+[node name="Sprite_Banquinho" type="Sprite2D" parent="." unique_id=426950222]
+position = Vector2(1.5258789e-05, 7.6293945e-06)
+scale = Vector2(0.1644068, 0.22426474)
+texture = ExtResource("4_mxmhn")
+
+[node name="PontoLevantar" type="Marker2D" parent="." unique_id=925828376]
+position = Vector2(73, 0)
+
+[node name="SpriteSentado" type="AnimatedSprite2D" parent="." unique_id=1502791916]
+position = Vector2(0.49999058, -19)
+scale = Vector2(0.12404091, 0.17564459)
+sprite_frames = SubResource("SpriteFrames_piedb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

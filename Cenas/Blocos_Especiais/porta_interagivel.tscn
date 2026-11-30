@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b1jv52p8cq1rw"]
+
+[ext_resource type="Script" uid="uid://bhrodfv6nogyg" path="res://Scripts/porta_interagivel.gd" id="1_uiq2n"]
+[ext_resource type="Texture2D" uid="uid://cwfpwjom8dd4t" path="res://Sprite/Sprites do Jogo/Sprite da porta de interações.png.png" id="2_8qlcr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piedb"]
+size = Vector2(39, 64)
+
+[node name="Porta_Interagivel" type="Area2D" unique_id=1696746680]
+script = ExtResource("1_uiq2n")
+
+[node name="Sprite2D_Porta" type="Sprite2D" parent="." unique_id=1356410674]
+texture = ExtResource("2_8qlcr")
+
+[node name="CollisionShape2D_DaPorta" type="CollisionShape2D" parent="." unique_id=1438899816]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_piedb")
+
+[node name="LabelInteragir" type="Label" parent="." unique_id=14744114]
+offset_left = -87.0
+offset_top = -13.0
+offset_right = 93.0
+offset_bottom = 10.0
+size_flags_horizontal = 4
+text = "Ir para próxima fase (E)"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

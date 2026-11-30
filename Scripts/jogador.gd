@@ -34,6 +34,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
+# --- LÓGICA DE DESCIDA DA PLATAFORMA ONE-WAY ---
+	# Se o jogador estiver no chão E pressionar a tecla para baixo:
+	if is_on_floor() and Input.is_action_pressed("ui_down"):
+		# Desativa temporariamente a colisão com plataformas One-Way usando set_collision_layer_value 
+		# ou movendo o player ligeiramente para baixo para desencaixar da plataforma:
+		position.y += 2
+	# -----------------------------------------------
+
 	move_and_slide()
 
 
@@ -72,3 +80,18 @@ func receber_dano(dano: int) -> void:
 	if vida <= 0:
 		print("Jogador morreu")
 		queue_free()
+
+
+
+var esta_descansando: bool = false
+
+func definir_descanso(ativo: bool) -> void:
+	esta_descansando = ativo
+
+	if esta_descansando:
+		velocity = Vector2.ZERO
+		visible = false
+		set_physics_process(false)
+	else:
+		visible = true
+		set_physics_process(true)
