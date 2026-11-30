@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://nl0wnxwvo16e" path="res://Cenas/Bosses/boss_3.tscn" id="2_boss"]
 [ext_resource type="Script" uid="uid://bc8jhyfx7ktx7" path="res://Scripts/teste_boss_3.gd" id="3_script"]
 [ext_resource type="PackedScene" path="res://Cenas/UI_extras/barra_vida_boss.tscn" id="4_barra"]
+[ext_resource type="PackedScene" uid="uid://c2wyyjvj6x05x" path="res://Cenas/holofote.tscn" id="5_holofote"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
 size = Vector2(2000, 100)
@@ -26,6 +27,9 @@ position = Vector2(154, 212)
 
 [node name="CharacterBody2D" parent="Jogador"]
 mostrar_hud = true
+
+[node name="Holofote" parent="Jogador/CharacterBody2D" instance=ExtResource("5_holofote")]
+position = Vector2(190.0973, 93.27922)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1124561331]
 

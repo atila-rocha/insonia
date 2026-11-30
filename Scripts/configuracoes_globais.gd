@@ -7,6 +7,80 @@ extends Node
 const CAMINHO_ARQUIVO := "user://configuracoes.cfg"
 const SECAO := "controles"
 
+# Persistência de power-up escolhido (ex.: qual equipar na próxima fase).
+const CAMINHO_POWER_UPS := "user://power_ups.cfg"
+const SECAO_POWER_UP := "power_up"
+
+# Cena para onde ir após confirmar o power-up (ex.: próximo teste de boss).
+var proxima_cena: String = ""
+
+## Id (StringName) do power-up escolhido pelo jogador.
+var power_up_escolhido: StringName = ""
+
+## Bônus total (px) que a Lanterna já concedeu ao raio do holofote.
+## É permanente: acumula a cada escolha da Lanterna e fica salvo em disco,
+## então não pode ser desligado — só aumenta.
+var bonus_raio_holofote: float = 0.0
+
+## Salva a cena de destino para ir depois de escolher o power-up.
+func salvar_proxima_cena(caminho: String) -> void:
+	proxima_cena = caminho
+
+## Retorna a cena de destino salva (ou "" se não houver).
+func carregar_proxima_cena() -> String:
+	return proxima_cena
+
+## Lê do disco o power-up salvo e o bônus acumulado da Lanterna.
+func carregar_power_ups() -> void:
+	var arquivo := ConfigFile.new()
+	if arquivo.load(CAMINHO_POWER_UPS) != OK:
+		return
+	if arquivo.has_section_key(SECAO_POWER_UP, "escolhido"):
+		power_up_escolhido = arquivo.get_value(SECAO_POWER_UP, "escolhido")
+	if arquivo.has_section_key(SECAO_POWER_UP, "bonus_raio"):
+		bonus_raio_holofote = float(arquivo.get_value(SECAO_POWER_UP, "bonus_raio"))
+	elif power_up_escolhido == &"light":
+		# Save antigo (antes do bônus acumulado) que já tinha a Lanterna:
+		# migra uma vez para o bônus valer a partir de agora.
+		bonus_raio_holofote = _bonus_da_lanterna()
+		_salvar_power_ups()
+
+## Salva o id do power-up escolhido e persiste em disco.
+## Mantém o bônus acumulado da Lanterna no arquivo.
+func salvar_power_up(id: StringName) -> void:
+	power_up_escolhido = id
+	_salvar_power_ups()
+
+## Soma um bônus permanente ao raio do holofote (Lanterna).
+## Como a Lanterna não se desliga, o valor nunca diminui.
+func adicionar_bonus_raio(quantidade: float) -> void:
+	if quantidade <= 0.0:
+		return
+	bonus_raio_holofote += quantidade
+	_salvar_power_ups()
+
+## Carrega o id do power-up salvo (ou "" se não houver).
+func carregar_power_up() -> StringName:
+	carregar_power_ups()
+	return power_up_escolhido
+
+## Bônus total já acumulado da Lanterna (px). Nunca diminui.
+func obter_bonus_raio() -> float:
+	return bonus_raio_holofote
+
+func _salvar_power_ups() -> void:
+	var arquivo := ConfigFile.new()
+	arquivo.set_value(SECAO_POWER_UP, "escolhido", power_up_escolhido)
+	arquivo.set_value(SECAO_POWER_UP, "bonus_raio", bonus_raio_holofote)
+	arquivo.save(CAMINHO_POWER_UPS)
+
+## Bônus de raio configurado no recurso da Lanterna (light.tres).
+func _bonus_da_lanterna() -> float:
+	var dados := load("res://Assets/resources/light.tres")
+	if dados != null and "bonus_raio" in dados:
+		return float(dados.bonus_raio)
+	return 0.0
+
 ## Ações do jogo na ordem em que aparecem na tela de configurações.
 const ACOES: Array[String] = ["left", "right", "jump", "run", "skill", "cima", "pausar"]
 
@@ -28,6 +102,7 @@ var _padroes: Dictionary = {}
 func _ready() -> void:
 	_guardar_padroes()
 	carregar()
+	carregar_power_ups()
 
 
 func acoes() -> Array[String]:

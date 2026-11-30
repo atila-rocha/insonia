@@ -9,4 +9,5 @@ id = &"light"
 nome = "Lanterna"
 descricao = "A lanterna aumenta o seu campo de visão."
 icone = ExtResource("1_j1mmp")
+bonus_raio = 80.0
 metadata/_custom_type_script = "uid://dgd712x4ftc3s"

@@ -24,11 +24,18 @@ extends PointLight2D
 ## Velocidade da transição de cor (maior = mais rápido).
 @export var velocidade_transicao: float = 2.0
 
+@export_group("Seguir")
+## Atraso, em segundos, ao acompanhar o alvo. 0 = cola no alvo (sem atraso).
+## Maior = a luz "arrasta" mais atrás do personagem.
+@export_range(0.0, 1.0, 0.01) var atraso_seguir: float = 0.2
+
 const TAMANHO_TEXTURA := 256
 
 var _ambiente: CanvasModulate
 var _sanidade_alvo := 1.0
 var _sanidade_atual := 1.0
+var _alvo_seguir: Node2D = null
+var _posicao_seguir := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -47,6 +54,23 @@ func _process(delta: float) -> void:
 	color = cor_normal.lerp(cor_sanidade_baixa, peso)
 	if _ambiente:
 		_ambiente.color = ambiente_normal.lerp(ambiente_sanidade_baixa, peso)
+	_seguir_alvo(delta)
+
+
+## Suaviza a posição em direção ao alvo (atraso independente do framerate).
+## Usa uma posição própria em coordenadas de mundo: como o holofote é filho
+## do jogador, lerp em global_position não geraria atraso (os dois andam juntos).
+func _seguir_alvo(delta: float) -> void:
+	if _alvo_seguir == null or not is_instance_valid(_alvo_seguir):
+		return
+	var alvo := _alvo_seguir.global_position
+	if atraso_seguir <= 0.0:
+		_posicao_seguir = alvo
+	else:
+		# Constante de tempo: 63% da distância a cada `atraso_seguir` segundos.
+		var fator := 1.0 - exp(-delta / atraso_seguir)
+		_posicao_seguir = _posicao_seguir.lerp(alvo, fator)
+	global_position = _posicao_seguir
 
 
 # ---------------- Funções públicas (para o resto do grupo usar) ----------------
@@ -66,6 +90,15 @@ func esta_iluminado(posicao_global: Vector2) -> bool:
 func aumentar_raio(quantidade: float, duracao: float = 0.5) -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "raio", raio + quantidade, duracao)
+
+
+## Faz a luz acompanhar `no` (ex.: AnimatedSprite2D do jogador) com o atraso
+## definido em `atraso_seguir`. Chame depois que o holofote entra na árvore.
+func seguir(no: Node2D) -> void:
+	_alvo_seguir = no
+	if no != null:
+		_posicao_seguir = no.global_position
+		global_position = _posicao_seguir
 
 
 # ---------------- Interno ----------------
@@ -99,7 +132,11 @@ func _configurar_ambiente() -> void:
 		_ambiente = CanvasModulate.new()
 		_ambiente.name = "AmbienteEscuro"
 		_ambiente.add_to_group("ambiente_escuro")
-		get_tree().current_scene.add_child.call_deferred(_ambiente)
+		# current_scene pode ser nulo ao carregar a cena manualmente (testes).
+		var alvo: Node = get_tree().current_scene
+		if alvo == null:
+			alvo = get_tree().root
+		alvo.add_child.call_deferred(_ambiente)
 	_ambiente.color = ambiente_normal
 
 

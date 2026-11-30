@@ -18,11 +18,19 @@ var _tween: Tween
 
 
 func _ready() -> void:
+	# Garante que o próprio botão receba o clique.
+	mouse_filter = Control.MOUSE_FILTER_STOP
+
 	# Faz todos os nós filhos "ignorarem" o mouse.
 	# Sem isso, o clique cairia em um filho e o botão não reagiria.
 	$MarginContainer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for filho in find_children("*", "Control", true, false):
 		filho.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	# Ativa o modo de alternância (toggle) para o botão ficar "pressionado"
+	# quando selecionado e emitir o sinal "toggled" (necessário para o
+	# _ao_alternar emitir o sinal "escolhido").
+	toggle_mode = true
 
 	# O ponto central da carta é onde ela "cresce" (escala).
 	resized.connect(_atualizar_pivo)

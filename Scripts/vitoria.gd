@@ -12,6 +12,9 @@ signal proximo
 const CAMINHO_MENU := "res://Cenas/UI_extras/main_menu.tscn"
 const CAMINHO_POWER_UP := "res://Cenas/UI_extras/power_up_selection.tscn"
 
+## Cena para onde ir depois de escolher o power-up (definido pela cena que instancia esta tela).
+@export var proxima_cena: String = ""
+
 # Cores padronizadas com as demais telas de UI (configuracoes.gd /
 # menu_pausa.tscn).
 const COR_BORDA := Color("a8b8c8")
@@ -128,11 +131,17 @@ func _caixa(fundo: Color, borda: Color, desenhar_fundo: bool) -> StyleBoxFlat:
 func _ao_salvar_e_sair() -> void:
 	salvar_e_sair.emit()
 	# TODO: persistir o progresso (GDD: persistência roguelite).
+	get_tree().paused = false
 	get_tree().change_scene_to_file(CAMINHO_MENU)
 
 
 func _ao_proximo() -> void:
 	proximo.emit()
+	# Lembra para qual cena voltar após o jogador escolher o power-up.
+	ConfiguracoesGlobais.salvar_proxima_cena(proxima_cena)
+	# A tela de vitória pausa a árvore; precisa despausar antes de trocar de
+	# cena, senão a próxima tela (seleção de power-up) não processa input.
+	get_tree().paused = false
 	get_tree().change_scene_to_file(CAMINHO_POWER_UP)
 
 
