@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal vida_alterada(atual: int, maxima: int)
+signal game_over
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -530.0
@@ -227,7 +228,8 @@ func receber_dano(dano: int) -> void:
 		$BarraVida.definir_vida(vida, VIDA_MAXIMA)
 
 	if vida <= 0:
-		print("Jogador morreu")
+		print("Jogador perdeu a sanidade")
+		game_over.emit()
 		queue_free()
 		return
 
