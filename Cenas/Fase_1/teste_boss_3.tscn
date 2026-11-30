@@ -24,6 +24,9 @@ polygon = PackedVector2Array(-1000, -50, 1000, -50, 1000, 50, -1000, 50)
 [node name="Jogador" parent="." unique_id=1656185323 instance=ExtResource("1_jogador")]
 position = Vector2(154, 212)
 
+[node name="CharacterBody2D" parent="Jogador"]
+mostrar_hud = false
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1124561331]
 
 [node name="BarraVidaBoss" parent="HUD" unique_id=2096360659 instance=ExtResource("4_barra")]

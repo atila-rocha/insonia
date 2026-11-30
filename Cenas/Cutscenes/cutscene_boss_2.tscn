@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://5nx8fa2quu2k"]
+
+[ext_resource type="Script" uid="uid://bd3quwg2lwe3d" path="res://Scripts/cutscene_boss_2.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://pml3i1k6s51v" path="res://Sprite/Cutscenes/fundo_cutscene_boss2.jpg" id="2_fundo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
+size = Vector2(240, 50)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_caixa"]
+bg_color = Color(0.06, 0.07, 0.1, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.58, 0.55, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_fala"]
+font_size = 22
+font_color = Color(0.95, 0.95, 0.95, 1)
+outline_size = 4
+outline_color = Color(0.05, 0.05, 0.07, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_continuar"]
+font_size = 14
+font_color = Color(0.75, 0.75, 0.78, 1)
+
+[node name="CutsceneBoss2" type="Node2D" unique_id=759039766]
+script = ExtResource("1_script")
+
+[node name="Fundo" type="CanvasLayer" parent="." unique_id=1186931251]
+layer = -10
+
+[node name="Imagem" type="TextureRect" parent="Fundo" unique_id=588736446]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_fundo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Escurecer" type="ColorRect" parent="Fundo" unique_id=418560548]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.0392157, 0.0392157, 0.0588235, 0.5)
+
+[node name="ChaoInvisivel" type="StaticBody2D" parent="." unique_id=1529259674]
+position = Vector2(500, 548)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChaoInvisivel" unique_id=602331720]
+shape = SubResource("RectangleShape2D_chao")
+
+[node name="CameraCutscene" type="Camera2D" parent="." unique_id=1363478762]
+position = Vector2(760, 480)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1689600008]
+layer = 5
+
+[node name="CaixaDialogo" type="Panel" parent="HUD" unique_id=397051995]
+offset_left = 60.0
+offset_top = 480.0
+offset_right = 1092.0
+offset_bottom = 600.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_caixa")
+
+[node name="MargemDialogo" type="MarginContainer" parent="HUD/CaixaDialogo" unique_id=333808795]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 1012.0
+offset_bottom = 106.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="Fala" type="Label" parent="HUD/CaixaDialogo/MargemDialogo" unique_id=84500849]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_fala")
+autowrap_mode = 3
+
+[node name="Continuar" type="Label" parent="HUD/CaixaDialogo" unique_id=1409626827]
+layout_mode = 0
+offset_left = 820.0
+offset_top = 92.0
+offset_right = 1012.0
+offset_bottom = 112.0
+text = "clique para continuar…"
+label_settings = SubResource("LabelSettings_continuar")
+horizontal_alignment = 2
+
+[node name="FadeLayer" type="CanvasLayer" parent="." unique_id=487492775]
+layer = 10
+
+[node name="Fade" type="ColorRect" parent="FadeLayer" unique_id=2056894827]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

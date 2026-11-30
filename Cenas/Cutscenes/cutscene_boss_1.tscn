@@ -1,6 +1,7 @@
 [gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://Scripts/cutscene_boss_1.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Sprite/Cutscenes/fundo_cutscene_boss1.jpg" id="99_fundo"]
 [ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="2_jogador"]
 [ext_resource type="Script" path="res://Scripts/pombo_decorativo.gd" id="3_pombo_script"]
 [ext_resource type="Texture2D" uid="uid://cuboduoocay1h" path="res://Sprite/S]prite pombo/Sprite_1/voar_01.png" id="4_voar01"]
@@ -75,10 +76,17 @@ script = ExtResource("1_script")
 [node name="Fundo" type="CanvasLayer" parent="."]
 layer = -10
 
-[node name="ColorRect" type="ColorRect" parent="Fundo"]
+[node name="Imagem" type="TextureRect" parent="Fundo"]
 offset_right = 1152.0
 offset_bottom = 648.0
-color = Color(0.1176471, 0.1333333, 0.1882353, 1)
+texture = ExtResource("99_fundo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Escurecer" type="ColorRect" parent="Fundo"]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.1176471, 0.1333333, 0.1882353, 0.45)
 
 [node name="ChaoInvisivel" type="StaticBody2D" parent="."]
 position = Vector2(500, 548)
@@ -88,6 +96,9 @@ shape = SubResource("RectangleShape2D_chao")
 
 [node name="Leo" parent="." instance=ExtResource("2_jogador")]
 position = Vector2(500, 400)
+
+[node name="CharacterBody2D" parent="Leo"]
+mostrar_hud = false
 
 [node name="Pombo1" type="AnimatedSprite2D" parent="."]
 position = Vector2(690, 493)

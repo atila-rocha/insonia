@@ -24,6 +24,9 @@ polygon = PackedVector2Array(-1000, -50, 1000, -50, 1000, 50, -1000, 50)
 [node name="Jogador" parent="." unique_id=712109927 instance=ExtResource("1_jogador")]
 position = Vector2(150, 200)
 
+[node name="CharacterBody2D" parent="Jogador"]
+mostrar_hud = false
+
 [node name="Boss2" parent="." unique_id=1026336644 instance=ExtResource("2_boss")]
 position = Vector2(700, 180)
 limite_esquerdo = 80.0

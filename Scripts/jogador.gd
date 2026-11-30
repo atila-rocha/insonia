@@ -26,6 +26,10 @@ const DURACAO_INVENCIVEL = 1.0
 ## O X é espelhado conforme o lado que o jogador está olhando.
 @export var offset_mao_vertical: Vector2 = Vector2(10.0, -45.0)
 
+## Desliga pra cenas de boss/cutscene que não devem mostrar a HUD de
+## sanidade, power-ups e comida (ela é pensada pra fase de verdade).
+@export var mostrar_hud: bool = true
+
 ## O sprite de "arremesso_vertical" vem de um canvas bem mais alto (466px)
 ## que os outros (idle/pulo/corrida, ~214-304px). Como o AnimatedSprite2D
 ## usa uma escala só para todas as animações, sem isso o personagem ficava
@@ -55,6 +59,12 @@ func _ready() -> void:
 
 	if has_node("BarraVida"):
 		$BarraVida.definir_vida_maxima(VIDA_MAXIMA)
+
+	# A HUD é irmã deste nó (filha do Node2D raiz da cena do jogador), não
+	# filha dele — por isso a busca precisa passar pelo pai, não por $HUD.
+	var hud := get_parent().get_node_or_null("HUD")
+	if hud:
+		hud.visible = mostrar_hud
 
 	# A HUD escuta este sinal para atualizar a sanidade sem substituir a
 	# barra flutuante usada pelo personagem na cena.
