@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://bfn4rv1fga5a4"]
+
+[ext_resource type="PackedScene" path="res://Cenas/UI_extras/barra_vida_inimigo.tscn" id="1_barra"]
+[ext_resource type="Script" uid="uid://hel180s8teyo" path="res://Scripts/hud.gd" id="2_hud"]
+[ext_resource type="Texture2D" uid="uid://du300v8rfd301" path="res://Assets/icons/hud_brain.svg" id="3_cerebro"]
+[ext_resource type="Texture2D" uid="uid://drm82homxkvnj" path="res://Assets/icons/hud_bowl.svg" id="4_comida"]
+[ext_resource type="Texture2D" uid="uid://bo4x46yr1xabu" path="res://Assets/icons/hud_sprint.svg" id="5_sprint"]
+[ext_resource type="Texture2D" uid="uid://cqqdmgvscawra" path="res://Assets/icons/hud_double_jump.svg" id="6_pulo"]
+[ext_resource type="FontFile" uid="uid://dil1pdfoc2klx" path="res://Assets/Fonts/Tiny5/Tiny5-VariableFont_BLED,JITT,ROND,wdth,wght.ttf" id="7_fonte"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_cerebro"]
+bg_color = Color(0.045, 0.065, 0.12, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.91, 0.48, 0.31, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_power_up"]
+bg_color = Color(0.07, 0.065, 0.09, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.78, 0.51, 0.33, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="HUD" type="CanvasLayer" unique_id=504953377]
+layer = 10
+script = ExtResource("2_hud")
+
+[node name="Interface" type="Control" parent="." unique_id=1136152711]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Interface" unique_id=1244215516]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+
+[node name="Linha" type="HBoxContainer" parent="Interface/MarginContainer" unique_id=25728413]
+z_index = 1
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MolduraCerebro" type="Panel" parent="Interface/MarginContainer/Linha" unique_id=1119174607]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBox_cerebro")
+
+[node name="CentroCerebro" type="CenterContainer" parent="Interface/MarginContainer/Linha/MolduraCerebro" unique_id=2004128542]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cerebro" type="TextureRect" parent="Interface/MarginContainer/Linha/MolduraCerebro/CentroCerebro" unique_id=857284241]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("3_cerebro")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BarraVida" parent="Interface/MarginContainer/Linha" unique_id=1404786048 instance=ExtResource("1_barra")]
+custom_minimum_size = Vector2(288, 46)
+layout_mode = 2
+size_flags_vertical = 4
+esconder_apos_inatividade = false
+estilo_hud = true
+
+[node name="Titulo" type="Label" parent="Interface/MarginContainer/Linha" unique_id=1784675471]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.035, 0.035, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_fonte")
+theme_override_font_sizes/font_size = 28
+text = "SANIDADE"
+vertical_alignment = 1
+
+[node name="Comida" type="Control" parent="Interface" unique_id=952076366]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -273.0
+offset_top = 20.0
+offset_right = -30.0
+offset_bottom = 84.0
+grow_horizontal = 0
+
+[node name="Icone" type="TextureRect" parent="Interface/Comida" unique_id=999291218]
+layout_mode = 0
+offset_right = 62.0
+offset_bottom = 62.0
+texture = ExtResource("4_comida")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Quantidade" type="Label" parent="Interface/Comida" unique_id=1961698231]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 12.0
+offset_right = 245.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.94, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.035, 0.035, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_fonte")
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Interface" unique_id=1866731112]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 204.0
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 100
+
+[node name="PowerUps" type="VBoxContainer" parent="Interface/MarginContainer2" unique_id=2033003290]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Interface/MarginContainer2/PowerUps" unique_id=287785540]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.035, 0.035, 0.07, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_fonte")
+theme_override_font_sizes/font_size = 22
+text = "POWER-UPS ATIVOS"
+
+[node name="Sprint" type="Control" parent="Interface/MarginContainer2/PowerUps" unique_id=52675223]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+
+[node name="Cartao" type="Panel" parent="Interface/MarginContainer2/PowerUps/Sprint" unique_id=778608426]
+layout_mode = 0
+offset_right = 58.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("StyleBox_power_up")
+
+[node name="Icone" type="TextureRect" parent="Interface/MarginContainer2/PowerUps/Sprint/Cartao" unique_id=947666118]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 51.0
+offset_bottom = 51.0
+texture = ExtResource("5_sprint")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Interface/MarginContainer2/PowerUps/Sprint" unique_id=984126112]
+layout_mode = 0
+offset_top = 61.0
+offset_right = 62.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.94, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.035, 0.035, 0.07, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_fonte")
+theme_override_font_sizes/font_size = 17
+text = "SPRINT"
+horizontal_alignment = 1
+
+[node name="PuloDuplo" type="Control" parent="Interface/MarginContainer2/PowerUps" unique_id=1172340234]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+
+[node name="Cartao" type="Panel" parent="Interface/MarginContainer2/PowerUps/PuloDuplo" unique_id=1960437151]
+layout_mode = 0
+offset_right = 58.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("StyleBox_power_up")
+
+[node name="Icone" type="TextureRect" parent="Interface/MarginContainer2/PowerUps/PuloDuplo/Cartao" unique_id=874519444]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 51.0
+offset_bottom = 51.0
+texture = ExtResource("6_pulo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Interface/MarginContainer2/PowerUps/PuloDuplo" unique_id=999489776]
+layout_mode = 0
+offset_top = 61.0
+offset_right = 64.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(0.94, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.035, 0.035, 0.07, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_fonte")
+theme_override_font_sizes/font_size = 17
+text = "PULO
+DUPLO"
+horizontal_alignment = 1

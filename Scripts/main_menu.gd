@@ -1,12 +1,20 @@
 extends Control
 
+const CENA_CODEX := preload("res://Cenas/UI_extras/codex.tscn")
+const CENA_CONFIGURACOES := preload("res://Cenas/UI_extras/configuracoes.tscn")
+
 @onready var caixa: VBoxContainer = $MarginContainer/VBoxContainer
 @onready var lua: TextureRect = $Moon
+@onready var btn_codex: Button = $MarginContainer/VBoxContainer/Button3
+@onready var btn_config: Button = $MarginContainer/VBoxContainer/Button4
+@onready var btn_sair: Button = $MarginContainer/VBoxContainer/Button5
 
 @export var margem_lua: float = 12.0
 var lua_x: float = 0.0
 
 var botoes: Array[Button] = []
+var _overlay: Control = null
+var _botao_origem: Button = null
 
 func _ready() -> void:
 	# Junta todos os botões que estão dentro do VBoxContainer
@@ -19,10 +27,43 @@ func _ready() -> void:
 		botao.focus_entered.connect(_ao_focar.bind(botao))
 		botao.mouse_entered.connect(botao.grab_focus)
 
+	btn_codex.pressed.connect(_abrir_codex)
+	btn_config.pressed.connect(_abrir_configuracoes)
+	btn_sair.pressed.connect(_sair)
+
 	# Espera 1 frame para o container calcular as posições
 	await get_tree().process_frame
 	lua_x = _calcular_x_lua()
 	botoes[0].grab_focus()
+
+func _abrir_codex() -> void:
+	_abrir_overlay(CENA_CODEX, btn_codex)
+
+func _abrir_configuracoes() -> void:
+	_abrir_overlay(CENA_CONFIGURACOES, btn_config)
+
+# Codex e Configurações são overlays: abrem por cima do menu e se fecham sozinhos.
+func _abrir_overlay(cena: PackedScene, botao: Button) -> void:
+	if _overlay != null:
+		return
+	_botao_origem = botao
+	_overlay = cena.instantiate()
+	add_child(_overlay)
+	_overlay.fechado.connect(_ao_fechar_overlay)
+	_definir_foco_menu(false)  # o foco não escapa para os botões atrás do overlay
+
+func _ao_fechar_overlay() -> void:
+	_overlay = null
+	_definir_foco_menu(true)
+	if _botao_origem != null:
+		_botao_origem.grab_focus()
+
+func _definir_foco_menu(ativo: bool) -> void:
+	for botao in botoes:
+		botao.focus_mode = Control.FOCUS_ALL if ativo else Control.FOCUS_NONE
+
+func _sair() -> void:
+	get_tree().quit()
 
 func _largura_texto(botao: Button) -> float:
 	var fonte: Font = botao.get_theme_font("font")
