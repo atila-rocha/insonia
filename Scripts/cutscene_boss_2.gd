@@ -35,11 +35,14 @@ func _ready() -> void:
 	tween.tween_callback(func() -> void: _pode_avancar = true)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if not _pode_avancar:
 		return
 
+	# "skill" é o clique esquerdo do mouse; o clique é lido aqui (e não em
+	# _unhandled_input) porque os Controls da HUD consomem o evento antes.
 	if event.is_action_pressed("skill") or event.is_action_pressed("jump"):
+		get_viewport().set_input_as_handled()
 		_avancar_fala()
 
 
