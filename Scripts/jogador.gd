@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal vida_alterada(atual: int, maxima: int)
+signal comida_alterada(quantidade: int)
 signal game_over
 
 const SPEED = 300.0
@@ -21,6 +22,9 @@ const DURACAO_INVENCIVEL = 1.0
 
 @export var cena_lapis: PackedScene = preload("res://Cenas/Habilidades/lapis.tscn")
 @export var velocidade_lancamento_vertical: float = 650.0
+
+## Comida arremessada para distrair o perseguidor (consome 1 da carga salva).
+@export var cena_comida: PackedScene = preload("res://Cenas/Habilidades/comida.tscn")
 
 ## Deslocamento (local, em pixels) do centro do sprite atÃ© a mÃ£o levantada
 ## na animaÃ§Ã£o "arremesso_vertical" â€” Ã© de onde o lÃ¡pis sai nesse arremesso.
@@ -217,6 +221,8 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("skill"):
 		arremessar()
+	if event.is_action_pressed("comida"):
+		usar_comida()
 
 
 func arremessar() -> void:
@@ -257,6 +263,29 @@ func arremessar() -> void:
 		# puxando para baixo). No chÃ£o, o lÃ¡pis segue em linha reta.
 		if not is_on_floor():
 			lapis.usar_gravidade = true
+
+
+## Arremessa 1 comida para distrair o perseguidor (que para para comer).
+## Consome da carga persistida em ConfiguracoesGlobais; sem comida, não faz nada.
+## A comida sempre é lançada em arco e cai no chão, mesmo jogada no ar.
+func usar_comida() -> void:
+	if cena_comida == null:
+		return
+	# Consome 1 comida (persistido); falha se a carga estiver zerada.
+	if not ConfiguracoesGlobais.usar_comida():
+		return
+	comida_alterada.emit(ConfiguracoesGlobais.obter_comida())
+
+	var comida = cena_comida.instantiate()
+	get_tree().current_scene.add_child(comida)
+	comida.global_position = _sprite.global_position + Vector2(direcao_olhando * 15.0, 0.0)
+
+	# Sempre em arco (sobe um pouco e cai): garante que a comida termine no chão,
+	# mesmo se o jogador estiver no ar ou parado.
+	comida.linear_velocity = Vector2(
+		direcao_olhando * comida.velocidade_horizontal,
+		comida.velocidade_inicial_y - (velocidade_lancamento_vertical * 0.1 if is_on_floor() else 0.0)
+	)
 
 
 func receber_dano(dano: int) -> void:

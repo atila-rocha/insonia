@@ -9,4 +9,5 @@ id = &"food"
 nome = "Comida"
 descricao = "Você ganha uma comida. Use quando o perseguidor estiver atrás de você. Ele vai parar para comer."
 icone = ExtResource("1_nlatb")
+bonus_comida = 1
 metadata/_custom_type_script = "uid://dgd712x4ftc3s"

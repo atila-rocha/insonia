@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/perseguidor_teste.gd" id="1_perseg"]
+[ext_resource type="FontFile" uid="uid://hc2kfubhedw2" path="res://Assets/Fonts/Tiny5/static/Tiny5-Regular.ttf" id="2_fonte"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
+size = Vector2(36, 56)
+
+[node name="PerseguidorTeste" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_perseg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_corpo")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.35, 0.1, 0.1, 1)
+polygon = PackedVector2Array(-18, 28, 18, 28, 18, -28, -18, -28)
+
+[node name="Rotulo" type="Label" parent="."]
+offset_left = -80.0
+offset_top = -70.0
+offset_right = 80.0
+offset_bottom = -44.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_fonte")
+theme_override_font_sizes/font_size = 20
+text = "COMENDO!"
+horizontal_alignment = 1

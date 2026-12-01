@@ -130,28 +130,29 @@ func _ao_confirmar() -> void:
 
 
 ## Aplica o efeito do power-up escolhido no jogo em execução.
-## Hoje só a Lanterna (bonus_raio > 0) tem efeito: o bônus é permanente,
-## acumula no ConfiguracoesGlobais (autoload/autosave) e é aplicado ao
-## holofote da próxima cena. Depois salva a escolha e avança.
+## Lanterna (bonus_raio): bônus permanente que acumula no ConfiguracoesGlobais
+## (autoload/autosave) e é aplicado ao holofote da próxima cena.
+## Comida (bonus_comida): soma à carga de comida que o jogador carrega entre
+## fases, também persistida.
 func _aplicar_efeito(dados: PowerUpData) -> void:
 	if dados == null:
 		return
 
-	# Persiste a escolha do jogador (mesmo que não tenha bônus de raio).
+	# Persiste a escolha do jogador (mesmo que não tenha efeito persistente).
 	ConfiguracoesGlobais.salvar_power_up(dados.id)
 
-	if dados.bonus_raio <= 0.0:
-		_ir_para_proxima_cena()
-		return
+	if dados.bonus_comida > 0:
+		ConfiguracoesGlobais.adicionar_comida(dados.bonus_comida)
 
-	# A Lanterna não pode ser desligada: o bônus só aumenta e fica salvo.
-	ConfiguracoesGlobais.adicionar_bonus_raio(dados.bonus_raio)
+	if dados.bonus_raio > 0:
+		# A Lanterna não pode ser desligada: o bônus só aumenta e fica salvo.
+		ConfiguracoesGlobais.adicionar_bonus_raio(dados.bonus_raio)
 
-	# Se já houver holofote nesta cena, mostra o aumento na hora. Caso
-	# contrário, a próxima cena aplica o total salvo ao instanciar o holofote.
-	var holofotes := get_tree().get_nodes_in_group("holofote")
-	if not holofotes.is_empty() and holofotes[0].has_method("aumentar_raio"):
-		holofotes[0].aumentar_raio(dados.bonus_raio, 1.0)
+		# Se já houver holofote nesta cena, mostra o aumento na hora. Caso
+		# contrário, a próxima cena aplica o total salvo ao instanciar o holofote.
+		var holofotes := get_tree().get_nodes_in_group("holofote")
+		if not holofotes.is_empty() and holofotes[0].has_method("aumentar_raio"):
+			holofotes[0].aumentar_raio(dados.bonus_raio, 1.0)
 
 	_ir_para_proxima_cena()
 

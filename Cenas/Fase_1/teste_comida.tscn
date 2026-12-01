@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/teste_comida.gd" id="0_script"]
+[ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="1_jogador"]
+[ext_resource type="PackedScene" path="res://Cenas/Itens/perseguidor_teste.tscn" id="2_perseg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
+size = Vector2(2000, 100)
+
+[node name="TesteComida" type="Node2D"]
+script = ExtResource("0_script")
+
+[node name="Chao" type="StaticBody2D" parent="."]
+position = Vector2(628, 388)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chao"]
+shape = SubResource("RectangleShape2D_chao")
+
+[node name="Visual" type="Polygon2D" parent="Chao"]
+color = Color(0.4, 0.3, 0.2, 1)
+polygon = PackedVector2Array(-1000, -50, 1000, -50, 1000, 50, -1000, 50)
+
+[node name="Jogador" parent="." instance=ExtResource("1_jogador")]
+position = Vector2(150, 200)
+
+[node name="Perseguidor" parent="." instance=ExtResource("2_perseg")]
+position = Vector2(800, 250)

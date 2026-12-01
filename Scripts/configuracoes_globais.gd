@@ -22,6 +22,11 @@ var power_up_escolhido: StringName = ""
 ## então não pode ser desligado — só aumenta.
 var bonus_raio_holofote: float = 0.0
 
+## Quantidade de comida (coletável) que o jogador carrega entre as fases.
+## Ganha ao coletar no chão ou ao escolher o power-up "Comida"; perde 1 ao
+## arremessar para distrair o perseguidor. Persistida em power_ups.cfg.
+var quantidade_comida: int = 0
+
 ## Salva a cena de destino para ir depois de escolher o power-up.
 func salvar_proxima_cena(caminho: String) -> void:
 	proxima_cena = caminho
@@ -44,6 +49,8 @@ func carregar_power_ups() -> void:
 		# migra uma vez para o bônus valer a partir de agora.
 		bonus_raio_holofote = _bonus_da_lanterna()
 		_salvar_power_ups()
+	if arquivo.has_section_key(SECAO_POWER_UP, "comida"):
+		quantidade_comida = int(arquivo.get_value(SECAO_POWER_UP, "comida"))
 
 ## Salva o id do power-up escolhido e persiste em disco.
 ## Mantém o bônus acumulado da Lanterna no arquivo.
@@ -68,10 +75,43 @@ func carregar_power_up() -> StringName:
 func obter_bonus_raio() -> float:
 	return bonus_raio_holofote
 
+
+# ---------------- Comida (coletável) ----------------
+
+## Quantidade atual de comida carregada entre fases.
+func obter_comida() -> int:
+	return quantidade_comida
+
+
+## Soma comida à carga (coleta no chão ou power-up "Comida").
+func adicionar_comida(quantidade: int) -> void:
+	if quantidade <= 0:
+		return
+	quantidade_comida += quantidade
+	_salvar_power_ups()
+
+
+## Consome 1 comida ao arremessar para distrair o perseguidor.
+## Retorna false se não houver comida.
+func usar_comida() -> bool:
+	if quantidade_comida <= 0:
+		return false
+	quantidade_comida -= 1
+	_salvar_power_ups()
+	return true
+
+
+## Define a quantidade exata (útil em testes/manipulação de save).
+func definir_comida(quantidade: int) -> void:
+	quantidade_comida = maxi(quantidade, 0)
+	_salvar_power_ups()
+
+
 func _salvar_power_ups() -> void:
 	var arquivo := ConfigFile.new()
 	arquivo.set_value(SECAO_POWER_UP, "escolhido", power_up_escolhido)
 	arquivo.set_value(SECAO_POWER_UP, "bonus_raio", bonus_raio_holofote)
+	arquivo.set_value(SECAO_POWER_UP, "comida", quantidade_comida)
 	arquivo.save(CAMINHO_POWER_UPS)
 
 ## Bônus de raio configurado no recurso da Lanterna (light.tres).

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/comida.gd" id="1_comida"]
+[ext_resource type="Texture2D" uid="uid://dyn3lx461bib0" path="res://Assets/icons/pet-bowl.png" id="2_bowl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
+size = Vector2(36, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detector"]
+radius = 34.0
+
+[node name="Comida" type="RigidBody2D"]
+collision_layer = 0
+collision_mask = 1
+continuous_cd = true
+script = ExtResource("1_comida")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_corpo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_bowl")
+
+[node name="Detector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector"]
+shape = SubResource("CircleShape2D_detector")
