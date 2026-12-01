@@ -2,9 +2,13 @@ extends Control
 
 const CENA_CODEX := preload("res://Cenas/UI_extras/codex.tscn")
 const CENA_CONFIGURACOES := preload("res://Cenas/UI_extras/configuracoes.tscn")
+## Primeira fase do jogo (para onde JOGAR e INICIAR NOVO JOGO levam).
+const CENA_PRIMEIRA_FASE := "res://Cenas/Fase_1/fase_1.tscn"
 
 @onready var caixa: VBoxContainer = $MarginContainer/VBoxContainer
 @onready var lua: TextureRect = $Moon
+@onready var btn_jogar: Button = $MarginContainer/VBoxContainer/Button
+@onready var btn_novo_jogo: Button = $MarginContainer/VBoxContainer/Button2
 @onready var btn_codex: Button = $MarginContainer/VBoxContainer/Button3
 @onready var btn_config: Button = $MarginContainer/VBoxContainer/Button4
 @onready var btn_sair: Button = $MarginContainer/VBoxContainer/Button5
@@ -27,6 +31,8 @@ func _ready() -> void:
 		botao.focus_entered.connect(_ao_focar.bind(botao))
 		botao.mouse_entered.connect(botao.grab_focus)
 
+	btn_jogar.pressed.connect(_jogar)
+	btn_novo_jogo.pressed.connect(_novo_jogo)
 	btn_codex.pressed.connect(_abrir_codex)
 	btn_config.pressed.connect(_abrir_configuracoes)
 	btn_sair.pressed.connect(_sair)
@@ -35,6 +41,24 @@ func _ready() -> void:
 	await get_tree().process_frame
 	lua_x = _calcular_x_lua()
 	botoes[0].grab_focus()
+
+## Continua com o progresso salvo (power-ups e comida em ConfiguracoesGlobais).
+func _jogar() -> void:
+	get_tree().change_scene_to_file(CENA_PRIMEIRA_FASE)
+
+
+## Apaga o progresso salvo e começa do zero.
+func _novo_jogo() -> void:
+	var config := ConfiguracoesGlobais
+	if FileAccess.file_exists(config.CAMINHO_POWER_UPS):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(config.CAMINHO_POWER_UPS))
+	config.power_up_escolhido = &""
+	config.bonus_raio_holofote = 0.0
+	config.quantidade_comida = 0
+	config.tem_pulo_duplo = false
+	config.proxima_cena = ""
+	get_tree().change_scene_to_file(CENA_PRIMEIRA_FASE)
+
 
 func _abrir_codex() -> void:
 	_abrir_overlay(CENA_CODEX, btn_codex)

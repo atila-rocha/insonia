@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://ebdd3tewjmek" path="res://Sprite/Sprite Personagem/Sprite corrida/corrida_13.png" id="15_3245u"]
 [ext_resource type="Texture2D" uid="uid://b8618dvw2o22h" path="res://Sprite/Sprite Personagem/Sprite corrida/corrida_14.png" id="16_cq8iq"]
 
+[ext_resource type="PackedScene" path="res://Cenas/UI_extras/HUD.tscn" id="20_hud"]
 [sub_resource type="AtlasTexture" id="AtlasTexture_j1gus"]
 atlas = ExtResource("2_k5ljr")
 region = Rect2(0, 0, 293, 304)
@@ -198,6 +199,8 @@ size = Vector2(8, 48.5)
 [node name="Node2D2" type="Node2D" unique_id=1561455625]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=10647781]
+collision_layer = 3
+collision_mask = 5
 script = ExtResource("1_k5ljr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=91408178]
@@ -212,3 +215,5 @@ shape = SubResource("RectangleShape2D_bekt7")
 
 [node name="Holofote" parent="CharacterBody2D" unique_id=1793825507 instance=ExtResource("3_j1gus")]
 position = Vector2(172, 106)
+
+[node name="HUD" parent="." instance=ExtResource("20_hud")]

@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="25_3jnqe"]
 [ext_resource type="PackedScene" uid="uid://db1xcaogpjp3h" path="res://Cenas/Blocos_Especiais/safezone_banquinho.tscn" id="26_3jnqe"]
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="27_nsta0"]
+[ext_resource type="PackedScene" path="res://Cenas/formiga.tscn" id="90_formiga"]
+[ext_resource type="PackedScene" path="res://Cenas/pombos.tscn" id="91_pombos"]
 
 [node name="Fase_1" type="Node2D" unique_id=1903988114]
 
@@ -94,3 +96,24 @@ position = Vector2(1004, 669)
 
 [node name="DestinoBase3" type="Marker2D" parent="." unique_id=1739628651]
 position = Vector2(1090, 777)
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="Formiga1" parent="Inimigos" instance=ExtResource("90_formiga")]
+position = Vector2(1440, 220)
+direcao_inicial = -1
+
+[node name="Formiga2" parent="Inimigos" instance=ExtResource("90_formiga")]
+position = Vector2(1465, 790)
+direcao_inicial = 1
+
+[node name="Formiga3" parent="Inimigos" instance=ExtResource("90_formiga")]
+position = Vector2(425, 320)
+direcao_inicial = -1
+
+[node name="Formiga4" parent="Inimigos" instance=ExtResource("90_formiga")]
+position = Vector2(1510, 680)
+direcao_inicial = 1
+
+[node name="Pombos" parent="Inimigos" instance=ExtResource("91_pombos")]
+position = Vector2(1500, 420)

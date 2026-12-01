@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/perseguidor.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cuboduoocay1h" path="res://Sprite/Sprite pombo/Sprite_1/voar_01.png" id="v1"]
+[ext_resource type="Texture2D" uid="uid://0qxcgr47pcei" path="res://Sprite/Sprite pombo/Sprite_1/voar_02.png" id="v2"]
+[ext_resource type="Texture2D" uid="uid://b6mdrjs2ysaot" path="res://Sprite/Sprite pombo/Sprite_1/voar_03.png" id="v3"]
+[ext_resource type="Texture2D" uid="uid://cbv6aw1eudlg2" path="res://Sprite/Sprite pombo/Sprite_1/voar_04.png" id="v4"]
+[ext_resource type="Texture2D" uid="uid://ocqndoymner1" path="res://Sprite/Sprite pombo/Sprite_1/voar_05.png" id="v5"]
+[ext_resource type="Texture2D" uid="uid://dg8ei8155286a" path="res://Sprite/Sprite pombo/Sprite_1/voar_06.png" id="v6"]
+[ext_resource type="Texture2D" uid="uid://dgajvn4w43vqg" path="res://Sprite/Sprite pombo/Sprite_1/voar_07.png" id="v7"]
+[ext_resource type="Texture2D" uid="uid://cq1jxnwjtyp02" path="res://Sprite/Sprite pombo/Sprite_1/voar_08.png" id="v8"]
+[ext_resource type="Texture2D" uid="uid://j8baxs5ua05x" path="res://Sprite/Sprite pombo/Sprite_1/voar_09.png" id="v9"]
+[ext_resource type="Texture2D" uid="uid://d2g8mexsy573l" path="res://Sprite/Sprite pombo/Sprite_1/voar_10.png" id="v10"]
+[ext_resource type="Texture2D" uid="uid://db7laq23vle38" path="res://Sprite/Sprite pombo/Sprite_1/voar_11.png" id="v11"]
+[ext_resource type="Texture2D" uid="uid://b54t7ya126ynx" path="res://Sprite/Sprite pombo/Sprite_1/voar_12.png" id="v12"]
+[ext_resource type="Texture2D" uid="uid://dsjtb2bbuobax" path="res://Sprite/Sprite pombo/Sprite_1/voar_13.png" id="v13"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pombo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("v1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("v13")
+}],
+"loop": true,
+"name": &"voar",
+"speed": 14.0
+}]
+
+[sub_resource type="CircleShape2D" id="Circle_pombo"]
+radius = 20.0
+
+[node name="Pombos" type="CharacterBody2D"]
+script = ExtResource("1_script")
+sprite_olha_para_direita = true
+posicao_olhos = Vector2(14, -12)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_pombo")
+animation = &"voar"
+autoplay = "voar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_pombo")
