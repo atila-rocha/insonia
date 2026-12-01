@@ -6,11 +6,14 @@ extends Node2D
 ## renasce na fase, assim como morrer no chefe (arena) renasce no chefe.
 
 const CENA_GAME_OVER := preload("res://Cenas/UI_extras/game_over.tscn")
+## Converte os baús desenhados no TileMap em baús interativos (ver o script).
+const GERENCIADOR_BAUS := preload("res://Scripts/gerenciador_baus.gd")
 
 var _perdeu := false
 
 
 func _ready() -> void:
+	add_child(GERENCIADOR_BAUS.new())
 	# O jogador entra no grupo "jogador" durante o próprio _ready(); ligar no
 	# próximo quadro garante que ele já esteja localizável.
 	_ligar_game_over.call_deferred()

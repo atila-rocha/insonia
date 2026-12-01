@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/bau_comida.gd" id="1_bau"]
+[ext_resource type="Texture2D" uid="uid://dbqq6lm1hckqt" path="res://Sprite/Sprites do Jogo/Sprite do bau 2.png.png" id="2_bau"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bau"]
+size = Vector2(40, 30)
+
+[node name="BauComida" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_bau")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_bau")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bau")
+
+[node name="LabelInteragir" type="Label" parent="."]
+offset_left = -70.0
+offset_top = -42.0
+offset_right = 70.0
+offset_bottom = -20.0
+horizontal_alignment = 1
+text = "ABRIR BAÚ (E)"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
