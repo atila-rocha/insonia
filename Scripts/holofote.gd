@@ -19,6 +19,10 @@ extends PointLight2D
 @export_group("Ambiente")
 @export var ambiente_normal: Color = Color("#3C4466")
 @export var ambiente_sanidade_baixa: Color = Color("#2A2A2A")
+## Escurece o fundo (ParallaxBackground), que fica em outra camada e não recebe
+## a luz: uma máscara escura com um "furo" redondo onde está o holofote.
+@export var escurecer_fundo: bool = true
+@export var cor_fundo: Color = Color(0.02, 0.02, 0.05, 0.85)
 ## Fração da sanidade em que o filtro cinza começa (0.5 = começa em 50%).
 @export_range(0.0, 1.0) var inicio_filtro_cinza: float = 0.5
 ## Velocidade da transição de cor (maior = mais rápido).
@@ -55,6 +59,7 @@ func _process(delta: float) -> void:
 	if _ambiente:
 		_ambiente.color = ambiente_normal.lerp(ambiente_sanidade_baixa, peso)
 	_seguir_alvo(delta)
+	_atualizar_mascara()
 
 
 ## Suaviza a posição em direção ao alvo (atraso independente do framerate).
@@ -138,6 +143,57 @@ func _configurar_ambiente() -> void:
 			alvo = get_tree().root
 		alvo.add_child.call_deferred(_ambiente)
 	_ambiente.color = ambiente_normal
+	if escurecer_fundo:
+		_escurecer_fundos.call_deferred()
+
+
+const SHADER_MASCARA := """
+shader_type canvas_item;
+uniform vec2 centro = vec2(0.5);
+uniform float raio = 0.2;
+uniform vec2 tamanho = vec2(1152.0, 648.0);
+uniform vec4 cor : source_color = vec4(0.0, 0.0, 0.0, 0.85);
+void fragment() {
+	vec2 d = (SCREEN_UV - centro) * vec2(tamanho.x / tamanho.y, 1.0);
+	float a = smoothstep(raio * 0.96, raio, length(d));
+	COLOR = vec4(cor.rgb, cor.a * a);
+}
+"""
+
+var _mascara: ColorRect
+
+
+func _escurecer_fundos() -> void:
+	var raiz: Node = get_tree().current_scene
+	if raiz == null or raiz.find_children("*", "ParallaxBackground", true, false).is_empty():
+		return
+	var camada := CanvasLayer.new()
+	camada.name = "MascaraFundo"
+	camada.layer = -1  # acima do fundo (-100), abaixo da fase (0)
+	_mascara = ColorRect.new()
+	_mascara.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_mascara.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = SHADER_MASCARA
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	_mascara.material = mat
+	camada.add_child(_mascara)
+	raiz.add_child(camada)
+
+
+func _atualizar_mascara() -> void:
+	if _mascara == null or not is_instance_valid(_mascara):
+		return
+	var vp := get_viewport()
+	var tam := vp.get_visible_rect().size
+	var xf := vp.get_canvas_transform()
+	var pos_tela := xf * global_position
+	var mat := _mascara.material as ShaderMaterial
+	mat.set_shader_parameter("centro", pos_tela / tam)
+	mat.set_shader_parameter("raio", raio * xf.get_scale().y / tam.y)
+	mat.set_shader_parameter("tamanho", tam)
+	mat.set_shader_parameter("cor", cor_fundo)
 
 
 func _peso_cinza(sanidade: float) -> float:

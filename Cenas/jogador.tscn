@@ -19,6 +19,30 @@
 [ext_resource type="Texture2D" uid="uid://b8618dvw2o22h" path="res://Sprite/Sprite Personagem/Sprite corrida/corrida_14.png" id="16_cq8iq"]
 
 [ext_resource type="PackedScene" path="res://Cenas/UI_extras/HUD.tscn" id="20_hud"]
+[ext_resource type="Script" path="res://Scripts/camera_fase.gd" id="21_camera"]
+[ext_resource type="Texture2D" uid="uid://b66wuiuh1chsb" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_01.png" id="p_20_pulo01"]
+[ext_resource type="Texture2D" uid="uid://ft0fd50d31ki" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_02.png" id="p_21_pulo02"]
+[ext_resource type="Texture2D" uid="uid://bjmut88goskbx" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_03.png" id="p_22_pulo03"]
+[ext_resource type="Texture2D" uid="uid://dwag8f8gqel4u" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_04.png" id="p_23_pulo04"]
+[ext_resource type="Texture2D" uid="uid://b64wdpmv1gxjj" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_05.png" id="p_24_pulo05"]
+[ext_resource type="Texture2D" uid="uid://bpvxpafivfvqh" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_06.png" id="p_25_pulo06"]
+[ext_resource type="Texture2D" uid="uid://6hgw1dkgsecl" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_07.png" id="p_26_pulo07"]
+[ext_resource type="Texture2D" uid="uid://bit5cw7lsmi2c" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_08.png" id="p_27_pulo08"]
+[ext_resource type="Texture2D" uid="uid://ceqhynt27u4dl" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_09.png" id="p_28_pulo09"]
+[ext_resource type="Texture2D" uid="uid://4oqs3n8g20sm" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_10.png" id="p_29_pulo10"]
+[ext_resource type="Texture2D" uid="uid://s3fvjo01gxrt" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_11.png" id="p_30_pulo11"]
+[ext_resource type="Texture2D" uid="uid://c17rkf35478ty" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_12.png" id="p_31_pulo12"]
+[ext_resource type="Texture2D" uid="uid://7wxwdu60s6gs" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_13.png" id="p_32_pulo13"]
+[ext_resource type="Texture2D" uid="uid://bfqx8enjasq50" path="res://Sprite/Sprite Personagem/Sprite pulo/pulo_14.png" id="p_33_pulo14"]
+[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_01.png" id="p_60_arremesso01"]
+[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_02.png" id="p_61_arremesso02"]
+[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_03.png" id="p_62_arremesso03"]
+[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_04.png" id="p_63_arremesso04"]
+[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_05.png" id="p_64_arremesso05"]
+[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_06.png" id="p_65_arremesso06"]
+[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_07.png" id="p_66_arremesso07"]
+[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_08.png" id="p_67_arremesso08"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_j1gus"]
 atlas = ExtResource("2_k5ljr")
 region = Rect2(0, 0, 293, 304)
@@ -67,21 +91,6 @@ region = Rect2(1172, 304, 293, 304)
 atlas = ExtResource("2_k5ljr")
 region = Rect2(1465, 304, 293, 304)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j202k"]
-region = Rect2(0, 0, 146, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iy4kk"]
-region = Rect2(146, 0, 146, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d0oy3"]
-region = Rect2(292, 0, 146, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7otnq"]
-region = Rect2(438, 0, 146, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8hi5e"]
-region = Rect2(584, 0, 146, 252)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_vlew8"]
 animations = [{
 "frames": [{
@@ -127,23 +136,79 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_j202k")
+"texture": ExtResource("p_20_pulo01")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_iy4kk")
+"texture": ExtResource("p_21_pulo02")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_d0oy3")
+"texture": ExtResource("p_22_pulo03")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7otnq")
+"texture": ExtResource("p_23_pulo04")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8hi5e")
+"texture": ExtResource("p_24_pulo05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_25_pulo06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_26_pulo07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_27_pulo08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_28_pulo09")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_29_pulo10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_30_pulo11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_31_pulo12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_32_pulo13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_33_pulo14")
 }],
 "loop": 1,
 "name": &"jump",
-"speed": 5.0
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("p_60_arremesso01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_61_arremesso02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_62_arremesso03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_63_arremesso04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_64_arremesso05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_65_arremesso06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_66_arremesso07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("p_67_arremesso08")
+}],
+"loop": 0,
+"name": &"arremesso_vertical",
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -214,6 +279,11 @@ position = Vector2(5, -5.75)
 shape = SubResource("RectangleShape2D_bekt7")
 
 [node name="Holofote" parent="CharacterBody2D" unique_id=1793825507 instance=ExtResource("3_j1gus")]
-position = Vector2(172, 106)
+position = Vector2(5, -6)
+ambiente_normal = Color(0.07, 0.08, 0.12, 1)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+position = Vector2(5, -6)
+script = ExtResource("21_camera")
 
 [node name="HUD" parent="." instance=ExtResource("20_hud")]

@@ -19,6 +19,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("jogador"):
 		player_na_area = true
+		print("[Porta] Leo chegou na porta -> aperte E ou seta para cima")
 		if label_interagir and not em_transicao:
 			label_interagir.visible = true
 
@@ -28,8 +29,12 @@ func _on_body_exited(body: Node2D) -> void:
 		if label_interagir:
 			label_interagir.visible = false
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not em_transicao and player_na_area and event.is_action_pressed("interagir"):
+# Lido no _process (e não em _unhandled_input) para que nenhum outro nó
+# "engula" a tecla. Aceita E (interagir) ou seta para cima / W (cima).
+func _process(_delta: float) -> void:
+	if em_transicao or not player_na_area:
+		return
+	if Input.is_action_just_pressed("interagir") or Input.is_action_just_pressed("cima"):
 		_trocar_de_fase()
 
 func _trocar_de_fase() -> void:

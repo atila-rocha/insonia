@@ -40,6 +40,11 @@ enum Estado { PATRULHA, PERSEGUICAO, AGRESSIVO, IGNORANDO, COMENDO }
 ## Tempo mínimo entre um dano e outro.
 @export var tempo_entre_danos: float = 1.5
 
+## Vida do perseguidor: o lápis tira 15 por acerto (vida 15 = morre com 1 lápis).
+@export var vida: int = 15
+## Se false, o lápis só assusta (atordoa e foge) em vez de matar.
+@export var morre_com_lapis: bool = true
+
 @export_group("Sanidade baixa")
 @export var sanidade_maxima: float = 100.0
 ## Abaixo desta fração da sanidade ele fica agressivo (0.3 = 30%).
@@ -73,6 +78,7 @@ var _origem: Vector2
 var _direcao_patrulha := 1.0
 var _comida_pos: Vector2
 var _tempo_comendo := 0.0
+var _morrendo := false
 
 @onready var _sprite: CanvasItem = get_node_or_null("AnimatedSprite2D")
 @onready var _olhos: CanvasItem = get_node_or_null("Olhos")
@@ -80,6 +86,7 @@ var _tempo_comendo := 0.0
 
 func _ready() -> void:
 	add_to_group("perseguidor")
+	add_to_group("inimigo")  # o lápis e o pulo do Leo acertam quem está nesse grupo
 	# Pombos voam: sem gravidade, movimento livre em X e Y.
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	if atravessa_paredes:
@@ -94,6 +101,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_tempo += delta
+	if _morrendo:
+		return
 	_procurar_referencias()
 
 	if _alvo:
@@ -116,6 +125,34 @@ func _physics_process(delta: float) -> void:
 
 
 # ---------------- Funções públicas ----------------
+
+## Chamado pelo lápis (area_l.gd) e pelo pulo na cabeça (grupo "inimigo").
+func recebe_dano(quantidade: int) -> void:
+	if _morrendo:
+		return
+	# Piscar vermelho
+	var t := create_tween()
+	t.tween_property(self, "modulate", Color(1, 0.3, 0.3), 0.08)
+	t.tween_property(self, "modulate", Color.WHITE, 0.08)
+	if not morre_com_lapis:
+		distrair(global_position + Vector2(0, -150), 3.0)  # assusta e sai voando
+		return
+	vida -= quantidade
+	if vida <= 0:
+		_morrer()
+
+
+func _morrer() -> void:
+	_morrendo = true
+	velocity = Vector2.ZERO
+	collision_layer = 0
+	remove_from_group("perseguidor")
+	remove_from_group("inimigo")
+	var t := create_tween().set_parallel(true)
+	t.tween_property(self, "modulate:a", 0.0, 0.5)
+	t.tween_property(self, "rotation", PI, 0.5)
+	t.tween_property(self, "position:y", position.y + 60.0, 0.5)
+	t.chain().tween_callback(queue_free)
 
 ## true enquanto estiver perseguindo o Leo (usado pela barra de sanidade).
 func esta_perseguindo() -> bool:
