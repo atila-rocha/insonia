@@ -162,16 +162,23 @@ func _bonus_da_lanterna() -> float:
 	return 0.0
 
 ## Ações do jogo na ordem em que aparecem na tela de configurações.
-const ACOES: Array[String] = ["left", "right", "jump", "run", "skill", "cima", "pausar"]
+## Mantenha em sincronia com o [input] do project.godot: toda ação jogável
+## precisa estar aqui para poder ser remapeada.
+const ACOES: Array[String] = [
+	"left", "right", "cima", "jump", "run",
+	"skill", "interagir", "comida", "pausar",
+]
 
 ## Nome mostrado na tela para cada ação.
 const NOMES := {
 	"left": "ANDAR PARA A ESQUERDA",
 	"right": "ANDAR PARA A DIREITA",
+	"cima": "MIRAR PARA CIMA",
 	"jump": "PULAR",
 	"run": "CORRER",
 	"skill": "ARREMESSAR LÁPIS",
-	"cima": "MIRAR PARA CIMA",
+	"interagir": "INTERAGIR",
+	"comida": "ARREMESSAR COMIDA",
 	"pausar": "PAUSAR",
 }
 

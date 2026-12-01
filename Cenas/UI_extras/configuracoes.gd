@@ -46,7 +46,7 @@ func _criar_linhas() -> void:
 		linha.add_child(rotulo)
 
 		var botao := Button.new()
-		botao.custom_minimum_size = Vector2(220, 40)
+		botao.custom_minimum_size = Vector2(220, 36)
 		botao.pressed.connect(_comecar_captura.bind(acao, botao))
 		botao.mouse_entered.connect(botao.grab_focus)
 		_estilizar(botao)
@@ -152,8 +152,8 @@ func _caixa(fundo: Color, borda: Color, desenhar_fundo: bool) -> StyleBoxFlat:
 	caixa.set_border_width_all(2)
 	caixa.content_margin_left = 10
 	caixa.content_margin_right = 10
-	caixa.content_margin_top = 6
-	caixa.content_margin_bottom = 6
+	caixa.content_margin_top = 4
+	caixa.content_margin_bottom = 4
 	return caixa
 
 
