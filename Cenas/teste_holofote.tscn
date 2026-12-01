@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dticpfitdh36"]
 
-[ext_resource type="PackedScene" uid="uid://bt5mx4ucuki65" path="res://Cenas/fase_1_1.tscn" id="1_y62l7"]
-[ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/jogador.tscn" id="2_obwvj"]
+[ext_resource type="PackedScene" path="res://Cenas/fase_1_1.tscn" id="1_y62l7"]
+[ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="2_obwvj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c0xmb"]
 size = Vector2(1400, 40)

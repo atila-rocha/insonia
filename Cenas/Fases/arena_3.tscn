@@ -61,7 +61,7 @@ scale = Vector2(1.6, 1)
 
 [node name="Porta_Interagivel" parent="Elementos_Interativos" unique_id=1696746680 instance=ExtResource("5_457gy")]
 position = Vector2(584, 143)
-proxima_cena = "uid://cfvwyiv0cm06a"
+proxima_cena = "res://Cenas/Cutscenes/cutscene_boss_4.tscn"
 id_spawn_destino = "Spawn_FaseFinal"
 
 [node name="Spawn_Arena3" type="Marker2D" parent="." unique_id=57773946]

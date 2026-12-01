@@ -2,8 +2,10 @@ extends Control
 
 const CENA_CODEX := preload("res://Cenas/UI_extras/codex.tscn")
 const CENA_CONFIGURACOES := preload("res://Cenas/UI_extras/configuracoes.tscn")
-## Primeira fase do jogo (para onde JOGAR e INICIAR NOVO JOGO levam).
-const CENA_PRIMEIRA_FASE := "res://Cenas/Fase_1/fase_1.tscn"
+## Primeira fase do jogo (para onde INICIAR NOVO JOGO leva).
+const CENA_PRIMEIRA_FASE := "res://Cenas/Fases/fase_1.tscn"
+## Cutscene de abertura (para onde JOGAR leva, antes da primeira fase).
+const CENA_CUTSCENE_INTRO := "res://Cenas/Cutscenes/cutscene_intro.tscn"
 
 @onready var caixa: VBoxContainer = $MarginContainer/VBoxContainer
 @onready var lua: TextureRect = $Moon
@@ -43,8 +45,9 @@ func _ready() -> void:
 	botoes[0].grab_focus()
 
 ## Continua com o progresso salvo (power-ups e comida em ConfiguracoesGlobais).
+## Passa pela cutscene de abertura antes de cair na primeira fase.
 func _jogar() -> void:
-	get_tree().change_scene_to_file(CENA_PRIMEIRA_FASE)
+	get_tree().change_scene_to_file(CENA_CUTSCENE_INTRO)
 
 
 ## Apaga o progresso salvo e começa do zero.

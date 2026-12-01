@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bd3quwg2lwe3d" path="res://Scripts/cutscene_boss_2.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://pml3i1k6s51v" path="res://Sprite/Cutscenes/fundo_cutscene_boss2.jpg" id="2_fundo"]
+[ext_resource type="AudioStream" path="res://Audio/Cutscenes/musica_cutscene_2.mp3" id="98_musica"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
 size = Vector2(240, 50)
@@ -30,6 +31,10 @@ font_color = Color(0.75, 0.75, 0.78, 1)
 
 [node name="CutsceneBoss2" type="Node2D" unique_id=759039766]
 script = ExtResource("1_script")
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("98_musica")
+autoplay = true
 
 [node name="Fundo" type="CanvasLayer" parent="." unique_id=1186931251]
 layer = -10

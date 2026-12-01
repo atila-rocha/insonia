@@ -5,7 +5,7 @@ extends Node2D
 # Leo entra na biblioteca distorcida do sonho e é cercado pelos pombos,
 # manifestação dos pensamentos acelerados e da ansiedade.
 
-const PROXIMA_CENA = "res://Cenas/Fase_1/teste_boss_2.tscn"
+const PROXIMA_CENA = "res://Cenas/Fases/arena_1.tscn"
 
 const FALAS: Array[String] = [
 	"Esse lugar... não é a biblioteca que eu conheço.",
@@ -27,6 +27,10 @@ var _pode_avancar: bool = false
 func _ready() -> void:
 	_camera.make_current()
 	_label_continuar.visible = false
+
+	# Toca a música da cutscene em loop (sem isso ela tocaria só uma vez).
+	if has_node("Musica"):
+		$Musica.finished.connect($Musica.play)
 
 	_fade.color.a = 1.0
 	_mostrar_fala(0)

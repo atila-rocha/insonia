@@ -57,6 +57,10 @@ var invencivel: bool = false
 var _camada_colisao_original: int
 var _mascara_colisao_original: int
 
+# Janela curta logo depois de pular em cima de um inimigo, pra ignorar o
+# dano de contato que a mesma colisão dispararia (ver _ignorar_dano_de_contato).
+var _protegido_contra_pulo: bool = false
+
 # Se o Pulo Duplo foi desbloqueado (via power-up, persistido entre fases).
 var tem_pulo_duplo: bool = false
 # Se o pulo duplo já foi usado no pulo atual (no ar). Reseta ao tocar o chão.
@@ -343,6 +347,16 @@ func _verificar_pulo_em_inimigo() -> void:
 				# Pequeno quique pra cima, pra nÃ£o ficar "grudado" em pÃ© em
 				# cima do inimigo â€” fica mais parecido com o pulo do Mario.
 				velocity.y = JUMP_VELOCITY * 0.5
+				# Esse mesmo toque tambÃ©m entra na Ã¡rea de contato do inimigo
+				# (que chamaria receber_dano); pular em cima nÃ£o deve tirar
+				# sanidade do jogador, sÃ³ machucar quem recebeu o pulo.
+				_ignorar_dano_de_contato()
+
+
+func _ignorar_dano_de_contato() -> void:
+	_protegido_contra_pulo = true
+	await get_tree().create_timer(0.15).timeout
+	_protegido_contra_pulo = false
 
 
 ## Efeito visual do pulo duplo: reinicia a animação de "jump" existente (para
@@ -449,7 +463,7 @@ func usar_comida() -> void:
 func receber_dano(dano: int) -> void:
 	# Enquanto estiver invencÃ­vel, ignora novos hits â€” evita levar vÃ¡rios
 	# danos seguidos sÃ³ por ficar encostado no inimigo.
-	if invencivel:
+	if invencivel or _protegido_contra_pulo:
 		return
 
 	vida = max(vida - dano, 0)

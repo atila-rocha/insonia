@@ -19,6 +19,12 @@ enum Estado { PATRULHANDO, PREPARANDO_ATAQUE, ATACANDO }
 ## Altura do arco do pulo do bote — "pular mais" fica aqui, bem visível.
 @export var altura_salto: float = 130.0
 
+## Altura (posição Y global) de cada andar da arena que o gato pode usar no
+## bote — configure com a altura de cada piso no Inspector desta instância.
+## Sem isso, o bote sempre pousava na mesma altura em que o gato já estava,
+## então ele nunca alcançava o jogador se ele estivesse em outro andar.
+@export var andares: Array[float] = [290.0, 410.0, 600.0]
+
 ## Quanto tempo o gato fica parado avisando o bote (tocando a animação de
 ## ataque, mas sem se mover ainda) — a janela que o jogador tem pra reagir.
 @export var duracao_preparacao: float = 0.5
@@ -40,6 +46,7 @@ var _tempo_no_estado: float = 0.0
 var _jogador_alvo = null
 var _origem_ataque: Vector2
 var _alvo_ataque_x: float
+var _alvo_ataque_y: float
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _colisao_solida: CollisionShape2D = $CollisionShape2D
@@ -74,12 +81,13 @@ func _physics_process(delta: float) -> void:
 			_tempo_no_estado += delta
 			var t := clampf(_tempo_no_estado / duracao_ataque, 0.0, 1.0)
 
-			# Arco de pulo: avança em X do início até o alvo, e em Y sobe e
-			# desce como um seno (0 no início/fim, pico no meio) — um bote
-			# saltado de verdade, pousando no chão em cima do alvo.
+			# Arco de pulo: avança em X e Y do início até o andar do alvo, com
+			# um seno por cima (0 no início/fim, pico no meio) dando o salto
+			# visível — assim o bote também muda de andar, não só de lado.
 			var x := lerpf(_origem_ataque.x, _alvo_ataque_x, t)
+			var y_base := lerpf(_origem_ataque.y, _alvo_ataque_y, t)
 			var altura := sin(t * PI) * altura_salto
-			global_position = Vector2(x, _origem_ataque.y - altura)
+			global_position = Vector2(x, y_base - altura)
 
 			if t >= 1.0:
 				_terminar_ataque()
@@ -135,6 +143,7 @@ func _comecar_ataque_de_verdade() -> void:
 
 	_origem_ataque = global_position
 	_alvo_ataque_x = posicao_real_jogador.x
+	_alvo_ataque_y = _andar_mais_proximo(posicao_real_jogador.y)
 
 	var diferenca_x := _alvo_ataque_x - _origem_ataque.x
 	direcao = signf(diferenca_x) if diferenca_x != 0.0 else direcao
@@ -147,6 +156,22 @@ func _comecar_ataque_de_verdade() -> void:
 	# no meio do caminho (vira uma "parede") e trava antes de pousar em cima
 	# dele. O dano continua valendo, porque a AreaDano é um nó separado.
 	_colisao_solida.disabled = true
+
+
+## Qual valor de "andares" está mais perto de uma altura Y — usado pra
+## travar o pouso do bote no andar real do jogador, não num Y arbitrário.
+func _andar_mais_proximo(altura_y: float) -> float:
+	if andares.is_empty():
+		return altura_y
+
+	var mais_proximo := andares[0]
+	var menor_diferenca := absf(andares[0] - altura_y)
+	for andar in andares:
+		var diferenca := absf(andar - altura_y)
+		if diferenca < menor_diferenca:
+			menor_diferenca = diferenca
+			mais_proximo = andar
+	return mais_proximo
 
 
 func _terminar_ataque() -> void:

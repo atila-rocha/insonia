@@ -87,7 +87,7 @@ destino = NodePath("../../DestinoBase")
 
 [node name="Porta_Interagivel" parent="Elementos_Interativos" unique_id=1696746680 instance=ExtResource("5_mirrl")]
 position = Vector2(3416, 577)
-proxima_cena = "uid://bbpid13t7fugq"
+proxima_cena = "res://Cenas/Cutscenes/cutscene_boss_3.tscn"
 id_spawn_destino = "Spawn_Arena3"
 
 [node name="Escada3" parent="Elementos_Interativos" unique_id=509506897 node_paths=PackedStringArray("destino") instance=ExtResource("4_7g2ix")]

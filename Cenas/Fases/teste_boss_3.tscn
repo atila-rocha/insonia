@@ -26,7 +26,7 @@ polygon = PackedVector2Array(-1000, -50, 1000, -50, 1000, 50, -1000, 50)
 position = Vector2(154, 212)
 
 [node name="CharacterBody2D" parent="Jogador"]
-mostrar_hud = true
+mostrar_hud = false
 
 [node name="Holofote" parent="Jogador/CharacterBody2D" instance=ExtResource("5_holofote")]
 position = Vector2(190.0973, 93.27922)

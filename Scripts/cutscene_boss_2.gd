@@ -4,7 +4,7 @@ extends Node2D
 # UNIFOR) — toca antes da luta. O gato representa, no GDD, o medo de ser
 # pego desprevenido e o cansaço do alerta constante (ele faz emboscada).
 
-const PROXIMA_CENA = "res://Cenas/Fase_1/teste_boss_4.tscn"
+const PROXIMA_CENA = "res://Cenas/Fases/arena_2.tscn"
 
 const FALAS: Array[String] = [
 	"Esse lugar costumava ser cheio de gente... agora é só eu e esse silêncio.",
@@ -26,6 +26,10 @@ var _pode_avancar: bool = false
 func _ready() -> void:
 	_camera.make_current()
 	_label_continuar.visible = false
+
+	# Toca a música da cutscene em loop (sem isso ela tocaria só uma vez).
+	if has_node("Musica"):
+		$Musica.finished.connect($Musica.play)
 
 	_fade.color.a = 1.0
 	_mostrar_fala(0)
