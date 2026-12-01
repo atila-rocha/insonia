@@ -31,6 +31,10 @@ var quantidade_comida: int = 0
 ## Persistido em power_ups.cfg; fica ativo entre fases.
 var tem_pulo_duplo: bool = false
 
+## Se o Sprint está desbloqueado para o jogador.
+## Persistido em power_ups.cfg; fica ativo entre fases.
+var tem_sprint: bool = false
+
 ## Salva a cena de destino para ir depois de escolher o power-up.
 func salvar_proxima_cena(caminho: String) -> void:
 	proxima_cena = caminho
@@ -57,6 +61,8 @@ func carregar_power_ups() -> void:
 		quantidade_comida = int(arquivo.get_value(SECAO_POWER_UP, "comida"))
 	if arquivo.has_section_key(SECAO_POWER_UP, "pulo_duplo"):
 		tem_pulo_duplo = bool(arquivo.get_value(SECAO_POWER_UP, "pulo_duplo"))
+	if arquivo.has_section_key(SECAO_POWER_UP, "sprint"):
+		tem_sprint = bool(arquivo.get_value(SECAO_POWER_UP, "sprint"))
 
 ## Salva o id do power-up escolhido e persiste em disco.
 ## Mantém o bônus acumulado da Lanterna no arquivo.
@@ -126,12 +132,26 @@ func habilitar_pulo_duplo() -> void:
 	_salvar_power_ups()
 
 
+# ---------------- Sprint ----------------
+
+## Retorna true se o jogador já desbloqueou o Sprint.
+func obter_sprint() -> bool:
+	return tem_sprint
+
+
+## Desbloqueia o Sprint (permanente entre fases) e salva em disco.
+func habilitar_sprint() -> void:
+	tem_sprint = true
+	_salvar_power_ups()
+
+
 func _salvar_power_ups() -> void:
 	var arquivo := ConfigFile.new()
 	arquivo.set_value(SECAO_POWER_UP, "escolhido", power_up_escolhido)
 	arquivo.set_value(SECAO_POWER_UP, "bonus_raio", bonus_raio_holofote)
 	arquivo.set_value(SECAO_POWER_UP, "comida", quantidade_comida)
 	arquivo.set_value(SECAO_POWER_UP, "pulo_duplo", tem_pulo_duplo)
+	arquivo.set_value(SECAO_POWER_UP, "sprint", tem_sprint)
 	arquivo.save(CAMINHO_POWER_UPS)
 
 ## Bônus de raio configurado no recurso da Lanterna (light.tres).

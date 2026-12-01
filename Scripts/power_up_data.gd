@@ -14,3 +14,9 @@ extends Resource
 ## Desbloqueia o pulo duplo para o jogador quando este power-up é equipado.
 ## Usado pelo Pulo Duplo (double). true = ativa o pulo duplo.
 @export var bonus_pulo_duplo: bool = false
+## Duração (segundos) que o Sprint fica ativo quando usado.
+## Usado pelo Sprint (sprint). 0 = não altera.
+@export var duracao_sprint: float = 0.0
+## Tempo de descanso/cooldown (segundos) após o Sprint esgotar.
+## Usado pelo Sprint (sprint). 0 = não altera.
+@export var cooldown_sprint: float = 0.0

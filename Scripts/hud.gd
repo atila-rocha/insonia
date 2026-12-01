@@ -8,10 +8,16 @@ extends CanvasLayer
 
 @onready var barra_vida: Control = $Interface/MarginContainer/Linha/BarraVida
 @onready var texto_comida: Label = $Interface/Comida/Quantidade
-@onready var power_ups: Control = $Interface/MarginContainer2/PowerUps
-@onready var cartao_pulo_duplo: Control = $Interface/MarginContainer2/PowerUps/PuloDuplo
+@onready var power_ups: Control = $Interface/MarginContainer2/ColunaPoderes/PowerUps
+@onready var titulo_poderes: Control = $Interface/MarginContainer2/ColunaPoderes/Titulo
+@onready var cartao_pulo_duplo: Control = $Interface/MarginContainer2/ColunaPoderes/PowerUps/PuloDuplo
+@onready var cartao_sprint: Control = $Interface/MarginContainer2/ColunaPoderes/Sprint
+@onready var texto_sprint: Label = $Interface/MarginContainer2/ColunaPoderes/Sprint/Texto
 
 var _jogador: Node
+## Timer que esconde o cartão de Sprint quando ele está disponível (não usado,
+## nem em cooldown) depois de alguns segundos.
+var _timer_esconder_sprint: Timer
 
 
 func _ready() -> void:
@@ -21,13 +27,31 @@ func _ready() -> void:
 	# Painel de Pulo Duplo visível apenas se já desbloqueado.
 	cartao_pulo_duplo.visible = ConfiguracoesGlobais.obter_pulo_duplo()
 
-	call_deferred("conectar_jogador")
+	# Painel de Sprint: começa escondido. Aparece apenas quando usado, em
+	# cooldown ou brevemente quando fica disponível.
+	cartao_sprint.visible = false
+	texto_sprint.text = "SPRINT"
+
+	# Timer para esconder o Sprint quando estiver disponível (não usado,
+	# nem em cooldown) após alguns segundos.
+	_timer_esconder_sprint = Timer.new()
+	_timer_esconder_sprint.one_shot = true
+	_timer_esconder_sprint.wait_time = 6.0  # entre 5 e 7 segundos
+	_timer_esconder_sprint.timeout.connect(_esconder_sprint_disponivel)
+	add_child(_timer_esconder_sprint)
+
+	# O container "POWER-UPS ATIVOS" (Titulo + PuloDuplo) some após 5s da fase.
+	# O Sprint NÃO é filho desse container, então o ciclo dele continua
+	# independentemente de ele estar visível ou não.
 	call_deferred("_esconder_power_ups_apos_tempo")
+	call_deferred("conectar_jogador")
 
 
 func _esconder_power_ups_apos_tempo() -> void:
-	await get_tree().create_timer(10.0).timeout
+	await get_tree().create_timer(5.0).timeout
 	power_ups.visible = false
+	cartao_pulo_duplo.visible = false
+	titulo_poderes.visible = false
 
 
 func conectar_jogador() -> void:
@@ -40,6 +64,8 @@ func conectar_jogador() -> void:
 		_jogador.vida_alterada.connect(_ao_alterar_vida)
 	if _jogador.has_signal("comida_alterada"):
 		_jogador.comida_alterada.connect(_ao_alterar_comida)
+	if _jogador.has_signal("sprint_alterado"):
+		_jogador.sprint_alterado.connect(_ao_alterar_sprint)
 
 	# Resincroniza com o autoload a cada conexão (a carga pode ter mudado entre
 	# fases ou por um script de teste dar comida inicial).
@@ -47,6 +73,15 @@ func conectar_jogador() -> void:
 
 	# Mostra o painel de Pulo Duplo apenas se o power-up estiver desbloqueado.
 	cartao_pulo_duplo.visible = ConfiguracoesGlobais.obter_pulo_duplo()
+
+	# Sincroniza o estado inicial do Sprint com o jogador (se já foi usado
+	# antes de a HUD se conectar).
+	if _jogador.has_method("obter_estado_sprint"):
+		var estado = _jogador.obter_estado_sprint()
+		_ao_alterar_sprint(estado["ativo"], estado["tempo_restante"], estado["em_cooldown"], estado["tempo_cooldown"])
+	elif _jogador.has_method("obter_sprint") and ConfiguracoesGlobais.obter_sprint():
+		# Ainda não usado: mostra brevemente como disponível.
+		_mostrar_sprint_disponivel()
 
 	var maxima: int = _jogador.obter_vida_maxima() if _jogador.has_method("obter_vida_maxima") else 100
 	var atual: int = _jogador.get("vida") if _jogador.get("vida") != null else maxima
@@ -59,6 +94,43 @@ func _ao_alterar_vida(atual: int, maxima: int) -> void:
 
 func _ao_alterar_comida(quantidade: int) -> void:
 	definir_comida(quantidade)
+
+
+## True enquanto o Sprint está "disponível" (apareceu o "DISPONÍVEL" e ainda
+## não passou o timer de esconder).
+var _disponivel_sprint: bool = false
+
+
+func _ao_alterar_sprint(ativo: bool, tempo_restante: float, em_cooldown: bool, tempo_cooldown: float) -> void:
+	if em_cooldown:
+		texto_sprint.text = "RECARREGANDO: %d" % ceil(tempo_cooldown)
+		_timer_esconder_sprint.stop()  # não esconde enquanto está em cooldown
+	elif ativo:
+		texto_sprint.text = "SPRINT: %d" % ceil(tempo_restante)
+		_timer_esconder_sprint.stop()  # não esconde enquanto está ativo
+	else:
+		# Disponível: mostra brevemente e depois esconde.
+		_disponivel_sprint = true
+		_timer_esconder_sprint.start()
+		texto_sprint.text = "DISPONÍVEL"
+
+	# O Sprint é um nó independente (filho de Interface), NÃO do container
+	# PowerUps. Por isso ele continua aparecendo mesmo depois do "POWER-UPS
+	# ATIVOS" esconder após 5s. A visibilidade aqui controla só este cartão.
+	cartao_sprint.visible = ativo or em_cooldown or _disponivel_sprint
+
+
+func _mostrar_sprint_disponivel() -> void:
+	_disponivel_sprint = true
+	texto_sprint.text = "DISPONÍVEL"
+	cartao_sprint.visible = true
+	_timer_esconder_sprint.start()
+
+
+func _esconder_sprint_disponivel() -> void:
+	_disponivel_sprint = false
+	texto_sprint.text = "SPRINT"
+	cartao_sprint.visible = false
 
 
 func definir_comida(quantidade: int) -> void:

@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal vida_alterada(atual: int, maxima: int)
 signal comida_alterada(quantidade: int)
+signal sprint_alterado(ativo: bool, tempo_restante: float, em_cooldown: bool, tempo_cooldown: float)
 signal game_over
 
 const SPEED = 300.0
@@ -9,6 +10,13 @@ const JUMP_VELOCITY = -530.0
 const VIDA_MAXIMA = 100
 const COOLDOWN_ARREMESSO = 1.5
 const DANO_PULO = 8
+
+## Velocidade quando o Sprint está ativo (maior que SPEED).
+const SPEED_SPRINT = 500.0
+## Duração do Sprint em segundos (deve bater com sprint.tres).
+const DURACAO_SPRINT = 5.0
+## Cooldown/descanso após o Sprint esgotar, em segundos (deve bater com sprint.tres).
+const COOLDOWN_SPRINT = 30.0
 
 # Bit da camada de fÃ­sica "Inimigos" (ver Projeto > ConfiguraÃ§Ãµes do Projeto
 # > Camadas de FÃ­sica 2D). Usado para tirar o jogador da detecÃ§Ã£o de
@@ -53,6 +61,15 @@ var tem_pulo_duplo: bool = false
 # Se o pulo duplo já foi usado no pulo atual (no ar). Reseta ao tocar o chão.
 var pulo_duplo_usado: bool = false
 
+# Se o Sprint foi desbloqueado (via power-up, persistido entre fases).
+var tem_sprint: bool = false
+# Se o Sprint está ativo agora (jogador correndo mais rápido).
+var sprint_ativo: bool = false
+# Tempo restante do Sprint ativo (segundos).
+var tempo_sprint_restante: float = 0.0
+# Tempo restante do cooldown/descanso do Sprint (segundos).
+var tempo_cooldown_restante: float = 0.0
+
 # Enquanto uma animaÃ§Ã£o de aÃ§Ã£o (ex.: o arremesso vertical) estÃ¡ tocando,
 # a troca automÃ¡tica de idle/run/jump fica pausada atÃ© ela terminar.
 var _acao_em_andamento: bool = false
@@ -87,6 +104,9 @@ func _ready() -> void:
 	# Pulo duplo: desbloqueado persistido em ConfiguracoesGlobais (entre fases).
 	tem_pulo_duplo = ConfiguracoesGlobais.obter_pulo_duplo()
 
+	# Sprint: desbloqueado persistido em ConfiguracoesGlobais (entre fases).
+	tem_sprint = ConfiguracoesGlobais.obter_sprint()
+
 	# A HUD é irmã deste nó (filha do Node2D raiz da cena do jogador), não
 	# filha dele — por isso a busca precisa passar pelo pai, não por $HUD.
 	var hud := get_parent().get_node_or_null("HUD")
@@ -120,11 +140,60 @@ func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	var direction := Input.get_axis("left", "right")
+
+	# --- Gerenciamento do Sprint -----------------------------------------
+	# Ativa o Sprint quando Shift está pressionado, o power-up foi desbloqueado,
+	# não está em cooldown e o jogador está se movendo.
+	var queria_sprint := tem_sprint and not sprint_ativo and tempo_cooldown_restante <= 0.0
+	queria_sprint = queria_sprint and Input.is_action_pressed("run") and direction != 0.0
+
+	var sprint_ativo_anterior := sprint_ativo
+
+	if queria_sprint and not sprint_ativo:
+		sprint_ativo = true
+		tempo_sprint_restante = DURACAO_SPRINT
+		tempo_cooldown_restante = 0.0
+
+	# Enquanto o Sprint estiver ativo, consome o tempo de duração.
+	if sprint_ativo:
+		tempo_sprint_restante -= delta
+		if tempo_sprint_restante <= 0.0:
+			sprint_ativo = false
+			tempo_sprint_restante = 0.0
+			tempo_cooldown_restante = COOLDOWN_SPRINT
+
+	# Enquanto estiver em cooldown, consome o tempo de descanso.
+	var estava_em_cooldown := tempo_cooldown_restante > 0.0
+	if tempo_cooldown_restante > 0.0:
+		tempo_cooldown_restante -= delta
+		if tempo_cooldown_restante < 0.0:
+			tempo_cooldown_restante = 0.0
+
+	# Emite o sinal quando o estado do Sprint muda (para a HUD atualizar),
+	# incluindo a transição cooldown -> disponível (para mostrar o DISPONÍVEL).
+	# Sem isso, o HUD ficaria preso mostrando "RECARREGANDO" quando o cooldown
+	# terminasse. Também emite durante o tempo ativo (sprint_ativo) para o HUD
+	# mostrar o contador descendo (SPRINT: 5 -> 1); a condição antiga só emitia
+	# na mudança de estado ou durante o cooldown.
+	if sprint_ativo \
+			or sprint_ativo_anterior != sprint_ativo \
+			or estava_em_cooldown != (tempo_cooldown_restante > 0.0) \
+			or tempo_cooldown_restante > 0.0:
+		sprint_alterado.emit(
+			sprint_ativo,
+			tempo_sprint_restante,
+			tempo_cooldown_restante > 0.0,
+			tempo_cooldown_restante
+		)
+
+	# Velocidade: Sprint mais rápido quando ativo.
+	var velocidade_atual := SPEED_SPRINT if sprint_ativo else SPEED
+
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * velocidade_atual
 		direcao_olhando = sign(direction)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, velocidade_atual)
 
 # --- LÃ“GICA DE DESCIDA DA PLATAFORMA ONE-WAY ---
 	# Se o jogador estiver no chÃ£o E pressionar a tecla para baixo:
@@ -355,6 +424,16 @@ func receber_dano(dano: int) -> void:
 
 func obter_vida_maxima() -> int:
 	return VIDA_MAXIMA
+
+
+## Retorna o estado atual do Sprint para a HUD sincronizar ao conectar.
+func obter_estado_sprint() -> Dictionary:
+	return {
+		"ativo": sprint_ativo,
+		"tempo_restante": tempo_sprint_restante,
+		"em_cooldown": tempo_cooldown_restante > 0.0,
+		"tempo_cooldown": tempo_cooldown_restante
+	}
 
 
 func _ativar_invencibilidade() -> void:

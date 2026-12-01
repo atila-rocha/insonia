@@ -13,6 +13,9 @@ signal power_up_confirmado(dados: PowerUpData)
 ## Para testes: garante que o Pulo Duplo (id "double") apareça sempre entre as
 ## cartas sorteadas. Tem prioridade sobre garantir_lanterna_no_teste.
 @export var garantir_pulo_duplo_no_teste: bool = false
+## Para testes: garante que o Sprint (id "sprint") apareça sempre entre as
+## cartas sorteadas. Tem prioridade sobre garantir_pulo_duplo_no_teste.
+@export var garantir_sprint_no_teste: bool = false
 
 @onready var cartas_box: HBoxContainer = %Cartas
 @onready var nome_label: Label = %NomeLabel
@@ -62,6 +65,21 @@ func _sortear_dois() -> Array[PowerUpData]:
 	if pool.size() < 2:
 		push_warning("O pool precisa ter pelo menos 2 power-ups.")
 		return pool.duplicate()
+
+	if garantir_sprint_no_teste:
+		var sprint: PowerUpData = null
+		var outros: Array[PowerUpData] = []
+		for dados in pool:
+			if dados.id == &"sprint":
+				sprint = dados
+			else:
+				outros.append(dados)
+		if sprint != null:
+			outros.shuffle()
+			var resultado: Array[PowerUpData] = [sprint]
+			if not outros.is_empty():
+				resultado.append(outros[0])
+			return resultado
 
 	if garantir_pulo_duplo_no_teste:
 		var pulo_duplo: PowerUpData = null
@@ -175,6 +193,10 @@ func _aplicar_efeito(dados: PowerUpData) -> void:
 	if dados.bonus_pulo_duplo:
 		# Desbloqueia o pulo duplo para o jogador (permanente entre fases).
 		ConfiguracoesGlobais.habilitar_pulo_duplo()
+
+	if dados.duracao_sprint > 0.0:
+		# Desbloqueia o Sprint para o jogador (permanente entre fases).
+		ConfiguracoesGlobais.habilitar_sprint()
 
 	_ir_para_proxima_cena()
 

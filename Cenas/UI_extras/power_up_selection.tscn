@@ -32,7 +32,8 @@ grow_vertical = 2
 script = ExtResource("1_u32oe")
 pool = Array[ExtResource("2_xmqnc")]([ExtResource("3_3m0lo"), ExtResource("4_mgukr"), ExtResource("5_1pple"), ExtResource("6_j65oc")])
 garantir_lanterna_no_teste = false
-garantir_pulo_duplo_no_teste = true
+garantir_pulo_duplo_no_teste = false
+garantir_sprint_no_teste = true
 cena_carta = ExtResource("7_g74jn")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=72878595]

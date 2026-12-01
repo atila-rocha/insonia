@@ -9,4 +9,6 @@ id = &"sprint"
 nome = "Corrida"
 descricao = "Permite o Leo a correr por um tempo mas cuidado, ele cansa e tem que esperar um pouco para ele correr denovo"
 icone = ExtResource("1_6jr1e")
+duracao_sprint = 5.0
+cooldown_sprint = 30.0
 metadata/_custom_type_script = "uid://dgd712x4ftc3s"
