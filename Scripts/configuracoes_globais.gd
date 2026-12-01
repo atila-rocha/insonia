@@ -10,6 +10,7 @@ const SECAO := "controles"
 # Persistência de power-up escolhido (ex.: qual equipar na próxima fase).
 const CAMINHO_POWER_UPS := "user://power_ups.cfg"
 const SECAO_POWER_UP := "power_up"
+const SECAO_BAUS := "baus"
 
 # Cena para onde ir após confirmar o power-up (ex.: próximo teste de boss).
 var proxima_cena: String = ""
@@ -49,6 +50,11 @@ func marcar_chefe_derrotado(cena: String) -> void:
 func chefe_foi_derrotado(cena: String) -> bool:
 	return chefes_derrotados.get(cena, false)
 
+## Baús de comida já abertos (id -> true). Ficam no mesmo arquivo dos power-ups:
+## um baú aberto não volta ao recarregar a fase nem ao trocar de fase, e
+## INICIAR NOVO JOGO (que apaga power_ups.cfg) devolve todos.
+var baus_abertos: Dictionary = {}
+
 ## Salva a cena de destino para ir depois de escolher o power-up.
 func salvar_proxima_cena(caminho: String) -> void:
 	proxima_cena = caminho
@@ -77,6 +83,10 @@ func carregar_power_ups() -> void:
 		tem_pulo_duplo = bool(arquivo.get_value(SECAO_POWER_UP, "pulo_duplo"))
 	if arquivo.has_section_key(SECAO_POWER_UP, "sprint"):
 		tem_sprint = bool(arquivo.get_value(SECAO_POWER_UP, "sprint"))
+	if arquivo.has_section(SECAO_BAUS):
+		for id in arquivo.get_section_keys(SECAO_BAUS):
+			if bool(arquivo.get_value(SECAO_BAUS, id)):
+				baus_abertos[id] = true
 
 ## Salva o id do power-up escolhido e persiste em disco.
 ## Mantém o bônus acumulado da Lanterna no arquivo.
@@ -159,6 +169,21 @@ func habilitar_sprint() -> void:
 	_salvar_power_ups()
 
 
+# ---------------- Baús de comida ----------------
+
+## True se o baú `id` já foi aberto nesta partida (persistido em disco).
+func bau_ja_aberto(id: String) -> bool:
+	return not id.is_empty() and baus_abertos.has(id)
+
+
+## Marca o baú como aberto e persiste: ele não volta ao mapa ao recarregar.
+func marcar_bau_aberto(id: String) -> void:
+	if id.is_empty() or baus_abertos.has(id):
+		return
+	baus_abertos[id] = true
+	_salvar_power_ups()
+
+
 func _salvar_power_ups() -> void:
 	var arquivo := ConfigFile.new()
 	arquivo.set_value(SECAO_POWER_UP, "escolhido", power_up_escolhido)
@@ -166,6 +191,8 @@ func _salvar_power_ups() -> void:
 	arquivo.set_value(SECAO_POWER_UP, "comida", quantidade_comida)
 	arquivo.set_value(SECAO_POWER_UP, "pulo_duplo", tem_pulo_duplo)
 	arquivo.set_value(SECAO_POWER_UP, "sprint", tem_sprint)
+	for id in baus_abertos:
+		arquivo.set_value(SECAO_BAUS, id, true)
 	arquivo.save(CAMINHO_POWER_UPS)
 
 ## Bônus de raio configurado no recurso da Lanterna (light.tres).

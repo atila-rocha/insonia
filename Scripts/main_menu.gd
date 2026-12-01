@@ -59,6 +59,7 @@ func _novo_jogo() -> void:
 	config.bonus_raio_holofote = 0.0
 	config.quantidade_comida = 0
 	config.tem_pulo_duplo = false
+	config.baus_abertos.clear()
 	config.proxima_cena = ""
 	get_tree().change_scene_to_file(CENA_PRIMEIRA_FASE)
 
