@@ -6,14 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://b4m7t36cbsscw" path="res://Cenas/Blocos_Especiais/plataforma_atravessavel.tscn" id="4_a1tmw"]
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="5_8ufvo"]
 [ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="6_2uc73"]
-[ext_resource type="Script" path="res://Scripts/arena_boss.gd" id="90_arena"]
+[ext_resource type="Script" uid="uid://cxp34em6o6qme" path="res://Scripts/arena_boss.gd" id="90_arena"]
 [ext_resource type="PackedScene" uid="uid://1ok0grdnxj4e" path="res://Cenas/Bosses/boss_2.tscn" id="91_boss"]
 
 [node name="Arena_1" type="Node2D" unique_id=189200813]
 script = ExtResource("90_arena")
 cena_boss = ExtResource("91_boss")
 posicao_boss = Vector2(600, 160)
-limite_esquerdo = 80.0
 limite_direito = 1080.0
 
 [node name="Background" type="Node2D" parent="." unique_id=65340066]
@@ -51,6 +50,18 @@ position = Vector2(89, 311)
 proxima_cena = "uid://c03rw13oromx2"
 id_spawn_destino = "SpawnPoint_fase2"
 
+[node name="Plataforma_Atravessavel3" parent="Elementos_Interativos" unique_id=1041336841 instance=ExtResource("4_a1tmw")]
+position = Vector2(828, 507)
+
+[node name="Plataforma_Atravessavel4" parent="Elementos_Interativos" unique_id=22500483 instance=ExtResource("4_a1tmw")]
+position = Vector2(365.72705, 564.4511)
+
+[node name="Plataforma_Atravessavel6" parent="Elementos_Interativos" unique_id=1786169028 instance=ExtResource("4_a1tmw")]
+position = Vector2(209.58174, 564.4736)
+
+[node name="Plataforma_Atravessavel5" parent="Elementos_Interativos" unique_id=1275123049 instance=ExtResource("4_a1tmw")]
+position = Vector2(674, 509)
+
 [node name="DestinoTopo" type="Marker2D" parent="." unique_id=669146540]
 position = Vector2(884.8938, 314.28165)
 
@@ -58,4 +69,4 @@ position = Vector2(884.8938, 314.28165)
 position = Vector2(65, 614)
 
 [node name="Node2D" parent="." unique_id=1561455625 instance=ExtResource("6_2uc73")]
-position = Vector2(-146.122223, 507.8517)
+position = Vector2(-146.12222, 507.8517)
