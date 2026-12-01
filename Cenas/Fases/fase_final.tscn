@@ -47,6 +47,10 @@ proxima_cena = "res://Cenas/Cutscenes/cutscene_final.tscn"
 position = Vector2(1131, 517)
 destino = NodePath("../../DestinoTopo")
 
+[node name="Escada2" parent="Elementos_Interativos" unique_id=135875028 node_paths=PackedStringArray("destino") instance=ExtResource("5_hmfei")]
+position = Vector2(1501, 517)
+destino = NodePath("../../DestinoTopo2")
+
 [node name="DestinoTopo" type="Marker2D" parent="." unique_id=1544172326]
 position = Vector2(1170.0393, 353.14438)
 
@@ -55,3 +59,6 @@ position = Vector2(119.45834, 597.8956)
 
 [node name="Node2D" parent="." unique_id=1561455625 instance=ExtResource("6_jfnlt")]
 position = Vector2(79.51769, 591.45355)
+
+[node name="DestinoTopo2" type="Marker2D" parent="." unique_id=423408342]
+position = Vector2(1455.7133, 358.5818)
