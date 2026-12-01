@@ -20,6 +20,7 @@ animations = [{
 }]
 
 [node name="Safezone_Banquinho" type="Area2D" unique_id=847104662]
+collision_mask = 2
 script = ExtResource("1_jt0oq")
 
 [node name="Sprite_Poste" type="Sprite2D" parent="." unique_id=242401922]

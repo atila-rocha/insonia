@@ -1,20 +1,15 @@
 extends Area2D
-## Lápis arremessado pelo Leo.
-## - Mira: segue o vetor `velocidade_vetor` (direção do mouse) ou, no modo
-##   antigo, `direcao` (-1/1) na horizontal e `velocidade_y` com gravidade.
+## Lápis arremessado pelo Leo, mirado no mouse.
+## - Segue o vetor `velocidade_vetor` (direção do mouse) em linha reta.
 ## - Acerta quem está no grupo "inimigo" (chama recebe_dano).
 ## - Quebra ao bater em paredes/chão do mapa. As tábuas de madeira
 ##   (colisão one-way) e o próprio Leo são ignorados.
 
 @export var dano: int = 15
 @export var velocidade: float = 700.0
-@export var gravidade: float = 500.0
 @export var tempo_vida: float = 3.0
 
-var direcao: float = 1.0
-var usar_gravidade: bool = false
-var velocidade_y: float = 0.0
-## Quando diferente de zero, o lápis voa nessa direção/velocidade (mira do mouse).
+## Direção/velocidade do tiro, definida pelo jogador na direção do mouse.
 var velocidade_vetor: Vector2 = Vector2.ZERO
 
 const CAMADA_MUNDO := 1
@@ -31,16 +26,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if velocidade_vetor != Vector2.ZERO:
-		# Tiro mirado: linha reta na direção do mouse, com o lápis apontando para lá.
-		position += velocidade_vetor * delta
-		rotation = velocidade_vetor.angle()
-	else:
-		# Modo antigo: horizontal (com gravidade se jogado no ar) ou vertical (W).
-		position.x += velocidade * direcao * delta
-		if usar_gravidade:
-			velocidade_y += gravidade * delta
-			position.y += velocidade_y * delta
+	# Tiro mirado: linha reta na direção do mouse, com o lápis apontando para lá.
+	position += velocidade_vetor * delta
+	rotation = velocidade_vetor.angle()
 
 	# Some quando sai da área visível (usa a câmera, se houver).
 	var visivel := get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()

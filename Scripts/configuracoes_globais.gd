@@ -11,6 +11,7 @@ const SECAO := "controles"
 const CAMINHO_POWER_UPS := "user://power_ups.cfg"
 const SECAO_POWER_UP := "power_up"
 const SECAO_BAUS := "baus"
+const SECAO_PROGRESSO := "progresso"
 
 # Cena para onde ir após confirmar o power-up (ex.: próximo teste de boss).
 var proxima_cena: String = ""
@@ -55,9 +56,11 @@ func chefe_foi_derrotado(cena: String) -> bool:
 ## INICIAR NOVO JOGO (que apaga power_ups.cfg) devolve todos.
 var baus_abertos: Dictionary = {}
 
-## Salva a cena de destino para ir depois de escolher o power-up.
+## Salva a cena de destino para ir depois de escolher o power-up e persiste
+## o progresso em disco, para que "Continuar" no menu consiga retomar a fase.
 func salvar_proxima_cena(caminho: String) -> void:
 	proxima_cena = caminho
+	_salvar_power_ups()
 
 ## Retorna a cena de destino salva (ou "" se não houver).
 func carregar_proxima_cena() -> String:
@@ -87,12 +90,45 @@ func carregar_power_ups() -> void:
 		for id in arquivo.get_section_keys(SECAO_BAUS):
 			if bool(arquivo.get_value(SECAO_BAUS, id)):
 				baus_abertos[id] = true
+	if arquivo.has_section_key(SECAO_PROGRESSO, "cena_atual"):
+		proxima_cena = arquivo.get_value(SECAO_PROGRESSO, "cena_atual")
 
 ## Salva o id do power-up escolhido e persiste em disco.
 ## Mantém o bônus acumulado da Lanterna no arquivo.
 func salvar_power_up(id: StringName) -> void:
 	power_up_escolhido = id
 	_salvar_power_ups()
+
+
+## True se existe um jogo em andamento (progresso ou upgrades já adquiridos).
+## Usado pelo menu para mostrar "Continuar" e confirmar antes de apagar o save.
+func tem_jogo_salvo() -> bool:
+	var arquivo := ConfigFile.new()
+	if arquivo.load(CAMINHO_POWER_UPS) != OK:
+		return false
+	if arquivo.has_section_key(SECAO_POWER_UP, "escolhido"):
+		return true
+	if float(arquivo.get_value(SECAO_POWER_UP, "bonus_raio", 0.0)) > 0.0:
+		return true
+	if int(arquivo.get_value(SECAO_POWER_UP, "comida", 0)) > 0:
+		return true
+	if bool(arquivo.get_value(SECAO_POWER_UP, "pulo_duplo", false)):
+		return true
+	if bool(arquivo.get_value(SECAO_POWER_UP, "sprint", false)):
+		return true
+	if arquivo.has_section(SECAO_BAUS):
+		return true
+	if arquivo.has_section_key(SECAO_PROGRESSO, "cena_atual") and not arquivo.get_value(SECAO_PROGRESSO, "cena_atual") == "":
+		return true
+	return false
+
+
+## Cena de onde continuar a partida salva (ou "" se ainda no início).
+func carregar_cena_continuacao() -> String:
+	var arquivo := ConfigFile.new()
+	if arquivo.load(CAMINHO_POWER_UPS) != OK:
+		return ""
+	return str(arquivo.get_value(SECAO_PROGRESSO, "cena_atual", ""))
 
 ## Soma um bônus permanente ao raio do holofote (Lanterna).
 ## Como a Lanterna não se desliga, o valor nunca diminui.
@@ -193,6 +229,8 @@ func _salvar_power_ups() -> void:
 	arquivo.set_value(SECAO_POWER_UP, "sprint", tem_sprint)
 	for id in baus_abertos:
 		arquivo.set_value(SECAO_BAUS, id, true)
+	# Progresso: fase alcançada, para o menu "Continuar" retomar a partida.
+	arquivo.set_value(SECAO_PROGRESSO, "cena_atual", proxima_cena)
 	arquivo.save(CAMINHO_POWER_UPS)
 
 ## Bônus de raio configurado no recurso da Lanterna (light.tres).

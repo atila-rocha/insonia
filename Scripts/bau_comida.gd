@@ -3,9 +3,9 @@ extends Area2D
 ## Baú de comida: ao interagir (E) dá +1 comida — o mesmo efeito do power-up
 ## "Comida" (ConfiguracoesGlobais.adicionar_comida) — e some do mapa.
 ##
-## O estado "aberto" é salvo por id em ConfiguracoesGlobais, então o baú não
-## volta ao recarregar a fase nem ao entrar nela de novo (INICIAR NOVO JOGO
-## apaga user://power_ups.cfg e devolve todos os baús).
+## Por padrão o baú NÃO é persistente: ele reaparece toda vez que a fase é
+## carregada (não fica gravado como "aberto"). Cenas de teste podem ligar
+## `persistente` para simular um baú de run única.
 ##
 ## Os baús desenhados como tiles no TileMap são convertidos em cenas deste tipo
 ## por Scripts/gerenciador_baus.gd, que apaga o bloco de tiles e instancia o baú
@@ -15,8 +15,9 @@ extends Area2D
 @export var id_bau: String = ""
 ## Quantidade de comida entregue ao abrir (o power-up "Comida" dá 1).
 @export var quantidade_comida: int = 1
-## Se falso, o baú sempre reaparece (útil em cenas de teste).
-@export var persistente: bool = true
+## Se verdadeiro, o baú aberto fica salvo (não reaparece ao recarregar a fase).
+## Padrão falso: o baú sempre reaparece ao entrar na fase.
+@export var persistente: bool = false
 @export var texto_interagir: String = "ABRIR BAÚ (E)"
 ## Duração do sumiço (o baú sobe e desvanece).
 @export var tempo_sumi: float = 0.35

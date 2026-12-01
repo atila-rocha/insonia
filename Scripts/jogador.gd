@@ -35,20 +35,9 @@ const DURACAO_INVENCIVEL = 1.0
 ## Comida arremessada para distrair o perseguidor (consome 1 da carga salva).
 @export var cena_comida: PackedScene = preload("res://Cenas/Habilidades/comida.tscn")
 
-## Deslocamento (local, em pixels) do centro do sprite atÃ© a mÃ£o levantada
-## na animaÃ§Ã£o "arremesso_vertical" â€” Ã© de onde o lÃ¡pis sai nesse arremesso.
-## O X Ã© espelhado conforme o lado que o jogador estÃ¡ olhando.
-@export var offset_mao_vertical: Vector2 = Vector2(10.0, -45.0)
-
 ## Desliga pra cenas de boss/cutscene que não devem mostrar a HUD de
 ## sanidade, power-ups e comida (ela é pensada pra fase de verdade).
 @export var mostrar_hud: bool = true
-
-## O sprite de "arremesso_vertical" vem de um canvas bem mais alto (466px)
-## que os outros (idle/pulo/corrida, ~214-304px). Como o AnimatedSprite2D
-## usa uma escala sÃ³ para todas as animaÃ§Ãµes, sem isso o personagem ficava
-## enorme ao jogar pra cima. Essa escala Ã© aplicada sÃ³ durante essa animaÃ§Ã£o.
-@export var escala_arremesso_vertical: Vector2 = Vector2(0.19, 0.14)
 
 var vida: int = VIDA_MAXIMA
 var direcao_olhando: float = 1.0
@@ -75,9 +64,6 @@ var tempo_sprint_restante: float = 0.0
 # Tempo restante do cooldown/descanso do Sprint (segundos).
 var tempo_cooldown_restante: float = 0.0
 
-# Enquanto uma animaÃ§Ã£o de aÃ§Ã£o (ex.: o arremesso vertical) estÃ¡ tocando,
-# a troca automÃ¡tica de idle/run/jump fica pausada atÃ© ela terminar.
-var _acao_em_andamento: bool = false
 var _escala_normal: Vector2
 
 # Tamanho (em pixels) da animação de referência — usado para que as outras
@@ -103,6 +89,17 @@ func _ready() -> void:
 	# Sempre que a animação muda, reajusta a escala para não encolher/alongar o sprite.
 	_sprite.animation_changed.connect(_normalizar_escala_animacao)
 	_normalizar_escala_animacao()
+
+	# Holofote: faz a luz acompanhar o sprite com o atraso configurado em
+	# `atraso_seguir`. Funciona tanto para o holofote filho desta cena quanto
+	# para o que as cenas de teste instanciam em runtime.
+	var holofote := get_node_or_null("Holofote")
+	if holofote == null:
+		var holofotes := get_tree().get_nodes_in_group("holofote")
+		if not holofotes.is_empty():
+			holofote = holofotes[0]
+	if holofote != null and holofote.has_method("seguir"):
+		holofote.seguir(_sprite)
 
 	if has_node("BarraVida"):
 		$BarraVida.definir_vida_maxima(VIDA_MAXIMA)
@@ -263,9 +260,6 @@ func _criar_mira() -> void:
 
 
 func _atualizar_animacao() -> void:
-	if _acao_em_andamento:
-		return  # nÃ£o interrompe a animaÃ§Ã£o de aÃ§Ã£o (ex.: arremesso) em andamento
-
 	_sprite.flip_h = direcao_olhando < 0.0
 
 	if not is_on_floor():
@@ -315,23 +309,6 @@ func _normalizar_escala_animacao() -> void:
 	# Fator uniforme (com base na largura) pra nao distorcer o sprite.
 	var fator := _tamanho_referencia.x / tamanho_atual.x
 	_sprite.scale = _escala_normal * Vector2(fator, fator)
-
-
-# Toca uma animaÃ§Ã£o de aÃ§Ã£o (que nÃ£o deve ser interrompida pelo idle/run/jump
-# atÃ© terminar sozinha) â€” usada no arremesso vertical.
-func _tocar_animacao_acao(nome: String) -> void:
-	if _sprite.sprite_frames == null or _sprite.sprite_frames.get_frame_count(nome) == 0:
-		return
-
-	_acao_em_andamento = true
-
-	_sprite.play(nome)
-	_sprite.animation_finished.connect(_on_animacao_acao_concluida, CONNECT_ONE_SHOT)
-
-
-func _on_animacao_acao_concluida() -> void:
-	_acao_em_andamento = false
-	_sprite.scale = _escala_normal
 
 
 func _verificar_pulo_em_inimigo() -> void:
@@ -406,35 +383,19 @@ func arremessar() -> void:
 	var lapis = cena_lapis.instantiate()
 	get_tree().current_scene.add_child(lapis)
 
-	if Input.is_action_pressed("cima"):
-		# Arremesso vertical: toca a animaÃ§Ã£o de braÃ§o erguido e o lÃ¡pis sai
-		# da posiÃ§Ã£o da mÃ£o nessa pose, nÃ£o do centro genÃ©rico do corpo.
+	# Mira com o mouse: o lápis sai do centro do corpo e voa em linha reta
+	# na direção do cursor. O Leo vira para o lado em que está mirando.
+	var origem := _sprite.global_position
+	var mira := get_global_mouse_position() - origem
+	if mira.length() < 4.0:
+		mira = Vector2(direcao_olhando, 0.0)
+	mira = mira.normalized()
+	if absf(mira.x) > 0.05:
+		direcao_olhando = signf(mira.x)
 		_sprite.flip_h = direcao_olhando < 0.0
-		_tocar_animacao_acao("arremesso_vertical")
-		lapis.global_position = _sprite.global_position + Vector2(
-			offset_mao_vertical.x * direcao_olhando, offset_mao_vertical.y
-		)
-
-		# Sobe reto pra cima com velocidade prÃ³pria e, depois de um tempo,
-		# a gravidade vence e ele cai de volta.
-		lapis.direcao = 0.0
-		lapis.usar_gravidade = true
-		lapis.velocidade_y = -velocidade_lancamento_vertical
-		lapis.rotation = -PI / 2.0
-	else:
-		# Mira com o mouse: o lápis sai do centro do corpo e voa em linha reta
-		# na direção do cursor. O Leo vira para o lado em que está mirando.
-		var origem := _sprite.global_position
-		var mira := get_global_mouse_position() - origem
-		if mira.length() < 4.0:
-			mira = Vector2(direcao_olhando, 0.0)
-		mira = mira.normalized()
-		if absf(mira.x) > 0.05:
-			direcao_olhando = signf(mira.x)
-			_sprite.flip_h = direcao_olhando < 0.0
-		lapis.global_position = origem + mira * 15.0
-		lapis.velocidade_vetor = mira * lapis.velocidade
-		lapis.rotation = mira.angle()
+	lapis.global_position = origem + mira * 15.0
+	lapis.velocidade_vetor = mira * lapis.velocidade
+	lapis.rotation = mira.angle()
 
 
 ## Arremessa 1 comida para distrair o perseguidor (que para para comer).
@@ -484,6 +445,16 @@ func receber_dano(dano: int) -> void:
 
 func obter_vida_maxima() -> int:
 	return VIDA_MAXIMA
+
+
+## Deslocamento entre a origem do CharacterBody2D (que fica nos pés) e o
+## centro da colisão. Cenas que teleportam o jogador (escada, banquinho)
+## usam isso para posicionar o corpo no ponto certo do cenário.
+func obter_offset_colisao() -> Vector2:
+	var col := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if col == null:
+		return Vector2.ZERO
+	return col.global_position - global_position
 
 
 ## Recupera sanidade(=vida) até o máximo. Emite vida_alterada (o HUD e o efeito

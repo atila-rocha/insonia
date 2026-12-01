@@ -101,10 +101,15 @@ func _sair_modo_sentado() -> void:
 		sprite_sentado.visible = false
 
 	if player_referencia:
+		# A origem do CharacterBody2D fica nos pés; o ponto de levantar marca
+		# onde o CENTRO do corpo deve ficar, então compensa o deslocamento.
+		var offset := Vector2.ZERO
+		if player_referencia.has_method("obter_offset_colisao"):
+			offset = player_referencia.obter_offset_colisao()
 		if ponto_levantar:
-			player_referencia.global_position = ponto_levantar.global_position
+			player_referencia.global_position = ponto_levantar.global_position - offset
 		else:
-			player_referencia.global_position = global_position
+			player_referencia.global_position = global_position - offset
 
 		if player_referencia.has_method("definir_descanso"):
 			player_referencia.definir_descanso(false)

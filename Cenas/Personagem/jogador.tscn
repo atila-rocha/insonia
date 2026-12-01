@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dsp6u1l3u0u7k"]
+[gd_scene load_steps=48 format=3 uid="uid://dsp6u1l3u0u7k"]
 
 [ext_resource type="Script" uid="uid://ctmx7uu3wvijt" path="res://Scripts/jogador.gd" id="1_k5ljr"]
 [ext_resource type="Texture2D" uid="uid://ctxjwbm4m7qk6" path="res://Sprite/Sprite Personagem/idle-respirando.png" id="2_k5ljr"]
@@ -31,14 +31,8 @@
 [ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite corrida/corrida_12.png" id="51_corrida12"]
 [ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite corrida/corrida_13.png" id="52_corrida13"]
 [ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite corrida/corrida_14.png" id="53_corrida14"]
-[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_01.png" id="60_arremesso01"]
-[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_02.png" id="61_arremesso02"]
-[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_03.png" id="62_arremesso03"]
-[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_04.png" id="63_arremesso04"]
-[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_05.png" id="64_arremesso05"]
-[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_06.png" id="65_arremesso06"]
-[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_07.png" id="66_arremesso07"]
-[ext_resource type="Texture2D" path="res://Sprite/Sprite Personagem/Sprite ataque vertical/arremesso_08.png" id="67_arremesso08"]
+[ext_resource type="PackedScene" uid="uid://c2wyyjvj6x05x" path="res://Cenas/holofote.tscn" id="90_holofote"]
+[ext_resource type="Script" uid="uid://4rl8hqxaamcj" path="res://Scripts/camera_fase.gd" id="91_camera"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j1gus"]
 atlas = ExtResource("2_k5ljr")
@@ -224,39 +218,10 @@ animations = [{
 "loop": 1,
 "name": &"run",
 "speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("60_arremesso01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("61_arremesso02")
-}, {
-"duration": 1.0,
-"texture": ExtResource("62_arremesso03")
-}, {
-"duration": 1.0,
-"texture": ExtResource("63_arremesso04")
-}, {
-"duration": 1.0,
-"texture": ExtResource("64_arremesso05")
-}, {
-"duration": 1.0,
-"texture": ExtResource("65_arremesso06")
-}, {
-"duration": 1.0,
-"texture": ExtResource("66_arremesso07")
-}, {
-"duration": 1.0,
-"texture": ExtResource("67_arremesso08")
-}],
-"loop": 0,
-"name": &"arremesso_vertical",
-"speed": 12.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bekt7"]
-size = Vector2(53, 59)
+size = Vector2(8, 48.5)
 
 [node name="Node2D" type="Node2D" unique_id=1561455625]
 
@@ -267,16 +232,21 @@ script = ExtResource("1_k5ljr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=91408178]
 position = Vector2(190.0973, 93.27922)
-scale = Vector2(0.21929058, 0.20882222)
+scale = Vector2(0.18, 0.18)
 sprite_frames = SubResource("SpriteFrames_vlew8")
-animation = &"jump"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1795723956]
 position = Vector2(189.5, 93.5)
 shape = SubResource("RectangleShape2D_bekt7")
 
+[node name="Holofote" parent="CharacterBody2D" instance=ExtResource("90_holofote")]
+position = Vector2(190.0973, 93.27922)
+ambiente_normal = Color(0.07, 0.08, 0.12, 1)
+
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+position = Vector2(189.5, 93.5)
 current = true
-zoom = Vector2(1.8, 1.8)
+script = ExtResource("91_camera")
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]

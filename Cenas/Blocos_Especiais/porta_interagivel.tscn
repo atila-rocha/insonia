@@ -7,6 +7,7 @@
 size = Vector2(39, 64)
 
 [node name="Porta_Interagivel" type="Area2D" unique_id=1696746680]
+collision_mask = 2
 script = ExtResource("1_uiq2n")
 
 [node name="Sprite2D_Porta" type="Sprite2D" parent="." unique_id=1356410674]

@@ -105,6 +105,9 @@ position = Vector2(500, 400)
 [node name="CharacterBody2D" parent="Leo"]
 mostrar_hud = false
 
+[node name="Holofote" parent="Leo/CharacterBody2D"]
+ativo = false
+
 [node name="Pombo1" type="AnimatedSprite2D" parent="."]
 position = Vector2(690, 493)
 scale = Vector2(0.4, 0.4)

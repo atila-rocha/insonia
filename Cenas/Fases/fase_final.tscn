@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://suh76ciy8rj8" path="res://TileSet/tile_set2.tres" id="3_8knwd"]
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="4_q1j2l"]
 [ext_resource type="PackedScene" uid="uid://d01tdolmknu05" path="res://Cenas/Blocos_Especiais/escada.tscn" id="5_hmfei"]
-[ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="6_jfnlt"]
+[ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="6_jfnlt"]
 [ext_resource type="Script" path="res://Scripts/arena_boss.gd" id="90_arena"]
 [ext_resource type="PackedScene" uid="uid://cptlwuw5x0pit" path="res://Cenas/Bosses/boss_5.tscn" id="91_boss"]
 
@@ -58,7 +58,7 @@ position = Vector2(1170.0393, 353.14438)
 position = Vector2(119.45834, 597.8956)
 
 [node name="Node2D" parent="." unique_id=1561455625 instance=ExtResource("6_jfnlt")]
-position = Vector2(79.51769, 591.45355)
+position = Vector2(-104.98231, 492.20355)
 
 [node name="DestinoTopo2" type="Marker2D" parent="." unique_id=423408342]
 position = Vector2(1455.7133, 358.5818)

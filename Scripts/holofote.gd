@@ -8,6 +8,9 @@ extends PointLight2D
 ## - Power-up: aumentar_raio().
 
 @export_group("Holofote")
+## Liga/desliga o holofote por completo (luz + escurecimento do ambiente).
+## Cenas como cutscenes que não devem escurecer a tela desligam isto.
+@export var ativo: bool = true
 ## Raio da luz em pixels.
 @export var raio: float = 160.0:
 	set(valor):
@@ -44,6 +47,9 @@ var _posicao_seguir := Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("holofote")
+	if not ativo:
+		visible = false
+		return
 	shadow_enabled = false
 	energy = 1.0
 	color = cor_normal
@@ -53,6 +59,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if not ativo:
+		return
 	_sanidade_atual = lerpf(_sanidade_atual, _sanidade_alvo, minf(velocidade_transicao * delta, 1.0))
 	var peso := _peso_cinza(_sanidade_atual)
 	color = cor_normal.lerp(cor_sanidade_baixa, peso)
@@ -88,7 +96,7 @@ func atualizar_sanidade(atual: float, maxima: float) -> void:
 ## true se a posição (global) estiver dentro da luz. Usado pelos perseguidores
 ## para trocar "olhos brilhantes" pelo sprite do animal.
 func esta_iluminado(posicao_global: Vector2) -> bool:
-	return global_position.distance_to(posicao_global) <= raio
+	return ativo and global_position.distance_to(posicao_global) <= raio
 
 
 ## Power-up "Aumento do raio de visão".

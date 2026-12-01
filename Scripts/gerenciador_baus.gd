@@ -6,8 +6,10 @@ extends Node2D
 ## cada baú ocupa um bloco 3x2 de tiles (10x10 px cada, total 30x20 px). Para
 ## cada bloco encontrado, este nó:
 ##   1. apaga as células do baú da camada (senão ficariam dois desenhos);
-##   2. instancia Cenas/Itens/bau_comida.tscn no centro do bloco, com um id
-##      estável (cena + célula de origem) para a persistência.
+##   2. instancia Cenas/Itens/bau_comida.tscn no centro do bloco.
+##
+## Os baús não são persistentes: reaparecem toda vez que a fase é carregada
+## (só a quantidade de comida ganha com eles fica salva em power_ups.cfg).
 ##
 ## Roda automaticamente em toda fase que usa Scripts/fase.gd.
 
@@ -80,13 +82,8 @@ func _criar_bau(camada: TileMapLayer, bloco: Dictionary) -> void:
 	)
 	var posicao := camada.to_global(centro_local)
 
-	var id := "%s:%d,%d" % [_caminho_da_cena(), min_x, min_y]
-	# Já aberto em outra visita: só some da camada, sem recriar o baú.
-	if ConfiguracoesGlobais.bau_ja_aberto(id):
-		return
-
+	# O baú é sempre recriado (não é persistente): reaparece a cada entrada na fase.
 	var bau = CENA_BAU.instantiate()
-	bau.id_bau = id
 	add_child(bau)
 	bau.global_position = posicao
 
@@ -101,10 +98,3 @@ func _fontes_do_bau(tileset: TileSet) -> Dictionary:
 			if textura != null and textura.resource_path.ends_with(SUFIXO_TEXTURA):
 				fontes[id] = true
 	return fontes
-
-
-func _caminho_da_cena() -> String:
-	var raiz := get_tree().current_scene
-	if raiz != null and not raiz.scene_file_path.is_empty():
-		return raiz.scene_file_path
-	return "cena"

@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" uid="uid://suh76ciy8rj8" path="res://TileSet/tile_set2.tres" id="2_fncvx"]
 [ext_resource type="PackedScene" uid="uid://b4m7t36cbsscw" path="res://Cenas/Blocos_Especiais/plataforma_atravessavel.tscn" id="3_5ujht"]
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="4_h13j1"]
-[ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="5_fwbl5"]
+[ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="5_fwbl5"]
 [ext_resource type="PackedScene" uid="uid://d01tdolmknu05" path="res://Cenas/Blocos_Especiais/escada.tscn" id="6_escada"]
 [ext_resource type="Script" uid="uid://cxp34em6o6qme" path="res://Scripts/arena_boss.gd" id="90_arena"]
 [ext_resource type="PackedScene" uid="uid://dextwtmpgow3d" path="res://Cenas/Bosses/boss_4.tscn" id="91_boss"]
@@ -68,7 +68,7 @@ scale = Vector2(0.75, 0.5)
 destino = NodePath("../../DestinoBase2")
 
 [node name="Node2D" parent="." unique_id=1561455625 instance=ExtResource("5_fwbl5")]
-position = Vector2(255, 288)
+position = Vector2(70.5, 188.75)
 
 [node name="Spawn_Arena2" type="Marker2D" parent="." unique_id=242451714]
 position = Vector2(242, 288)

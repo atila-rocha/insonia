@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="6_u0tcw"]
 [ext_resource type="PackedScene" uid="uid://b4m7t36cbsscw" path="res://Cenas/Blocos_Especiais/plataforma_atravessavel.tscn" id="6_y30lw"]
 [ext_resource type="PackedScene" uid="uid://d01tdolmknu05" path="res://Cenas/Blocos_Especiais/escada.tscn" id="7_u0tcw"]
-[ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="8_2am8a"]
+[ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="8_2am8a"]
 [ext_resource type="PackedScene" uid="uid://db1xcaogpjp3h" path="res://Cenas/Blocos_Especiais/safezone_banquinho.tscn" id="8_cjr2x"]
 [ext_resource type="PackedScene" uid="uid://cl2oym5qhtdkb" path="res://Cenas/formiga.tscn" id="90_formiga"]
 [ext_resource type="PackedScene" path="res://Cenas/gato.tscn" id="92_gato"]
@@ -98,7 +98,7 @@ id_spawn_destino = "Spawn_Arena2"
 position = Vector2(84.43738, 650.2007)
 
 [node name="Node2D" parent="." unique_id=1561455625 instance=ExtResource("8_2am8a")]
-position = Vector2(103, 671)
+position = Vector2(-81.5, 571.75)
 
 [node name="Inimigos" type="Node2D" parent="." unique_id=132895177]
 

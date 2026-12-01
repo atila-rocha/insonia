@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d01tdolmknu05" path="res://Cenas/Blocos_Especiais/escada.tscn" id="3_ccx25"]
 [ext_resource type="PackedScene" uid="uid://b4m7t36cbsscw" path="res://Cenas/Blocos_Especiais/plataforma_atravessavel.tscn" id="4_5fk5p"]
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="5_457gy"]
-[ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="6_qgbs8"]
+[ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="6_qgbs8"]
 [ext_resource type="Script" path="res://Scripts/arena_boss.gd" id="90_arena"]
 [ext_resource type="PackedScene" uid="uid://nl0wnxwvo16e" path="res://Cenas/Bosses/boss_3.tscn" id="91_boss"]
 
@@ -80,4 +80,4 @@ position = Vector2(489.7097, 140.23282)
 position = Vector2(684.5681, 138.10321)
 
 [node name="Node2D" parent="." unique_id=1561455625 instance=ExtResource("6_qgbs8")]
-position = Vector2(503.5521, 581.06)
+position = Vector2(319.0521, 481.81)

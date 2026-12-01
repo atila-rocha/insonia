@@ -71,8 +71,10 @@ func executar_teleporte() -> void:
 	if player_referencia == null:
 		return
 	if destino:
-		# Teleporta o player para a posição exata do Marker2D de destino configurado
-		player_referencia.global_position = destino.global_position
+		# Teleporta o player para a posição exata do Marker2D de destino.
+		# O marcador é onde o CENTRO do corpo (colisão) deve ficar; a origem
+		# do CharacterBody2D fica nos pés, então compensa o deslocamento.
+		player_referencia.global_position = destino.global_position - _offset_do_jogador()
 	else:
 		# Escada sem destino configurado: leva para a outra ponta da escada
 		# (quem está embaixo sobe, quem está em cima desce).
@@ -81,6 +83,22 @@ func executar_teleporte() -> void:
 			player_referencia.global_position = alvo
 			if "velocity" in player_referencia:
 				player_referencia.velocity = Vector2.ZERO
+
+
+## Centro do corpo (colisão) do jogador — a origem do CharacterBody2D fica nos pés.
+func _centro_do_jogador() -> Vector2:
+	var col := player_referencia.get_node_or_null("CollisionShape2D") as Node2D
+	return col.global_position if col else player_referencia.global_position
+
+
+## Deslocamento entre a origem do jogador e o centro da colisão.
+func _offset_do_jogador() -> Vector2:
+	if player_referencia.has_method("obter_offset_colisao"):
+		return player_referencia.obter_offset_colisao()
+	var col := player_referencia.get_node_or_null("CollisionShape2D") as Node2D
+	if col:
+		return col.global_position - player_referencia.global_position
+	return Vector2.ZERO
 
 
 ## Procura chão firme na outra ponta da escada. Tenta primeiro bem na escada
@@ -93,10 +111,15 @@ func _ponto_na_outra_ponta():
 	var centro := forma.global_position
 	var topo := centro.y - meia_altura
 	var base := centro.y + meia_altura
-	var subir := player_referencia.global_position.y > centro.y
+	# Quem decide "subir ou descer" é o centro do corpo (colisão), não a origem.
+	var subir := _centro_do_jogador().y > centro.y
 	var y_ponta := topo if subir else base
 	# Distância entre a origem do Leo e o chão em que ele está agora.
+	# A origem fica nos pés, então é centro da colisão + meia altura.
 	var altura_pes := 18.0
+	var col := player_referencia.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if col != null and col.shape is RectangleShape2D:
+		altura_pes = (col.global_position - player_referencia.global_position).y + (col.shape as RectangleShape2D).size.y * 0.5
 	var espaco := get_world_2d().direct_space_state
 	for dx in [0.0, -30.0, 30.0, -45.0, 45.0, -60.0, 60.0, -80.0, 80.0]:
 		var x: float = centro.x + dx
