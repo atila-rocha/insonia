@@ -8,8 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="6_m34lk"]
 [ext_resource type="PackedScene" uid="uid://db1xcaogpjp3h" path="res://Cenas/Blocos_Especiais/safezone_banquinho.tscn" id="6_x5l0n"]
 [ext_resource type="PackedScene" uid="uid://cl2oym5qhtdkb" path="res://Cenas/formiga.tscn" id="90_formiga"]
+[ext_resource type="Script" path="res://Scripts/fase.gd" id="95_fase"]
 
 [node name="fase_3" type="Node2D" unique_id=1757729878]
+script = ExtResource("95_fase")
 
 [node name="Background" type="Node2D" parent="." unique_id=1435457232]
 

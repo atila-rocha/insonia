@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="27_nsta0"]
 [ext_resource type="PackedScene" uid="uid://cl2oym5qhtdkb" path="res://Cenas/formiga.tscn" id="90_formiga"]
 [ext_resource type="PackedScene" path="res://Cenas/pombos.tscn" id="91_pombos"]
+[ext_resource type="Script" path="res://Scripts/fase.gd" id="95_fase"]
 
 [node name="Fase_1" type="Node2D" unique_id=1903988114]
+script = ExtResource("95_fase")
 
 [node name="Background" type="Node2D" parent="." unique_id=1059411379]
 

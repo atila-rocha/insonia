@@ -6,8 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="4_q1j2l"]
 [ext_resource type="PackedScene" uid="uid://d01tdolmknu05" path="res://Cenas/Blocos_Especiais/escada.tscn" id="5_hmfei"]
 [ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="6_jfnlt"]
+[ext_resource type="Script" path="res://Scripts/fase.gd" id="95_fase"]
 
 [node name="fase_final" type="Node2D" unique_id=521394910]
+script = ExtResource("95_fase")
 
 [node name="Background" type="Node2D" parent="." unique_id=579420883]
 

@@ -125,13 +125,18 @@ func _caixa(fundo: Color, borda: Color, desenhar_fundo: bool) -> StyleBoxFlat:
 
 func _ao_recomecar() -> void:
 	reiniciar.emit()
-	# TODO: quando existir o sistema de checkpoint (GDD: safe zones / banco),
-	# carregar o último checkpoint. Por enquanto recarrega a cena atual.
+
+	# A tela de game over pausa a árvore; o SceneTree continua pausado depois
+	# da troca de cena, então despausa antes de recarregar. Recarregar a cena
+	# atual garante que morrer na fase renasça na fase e morrer no chefe
+	# (arena) renasça no chefe.
+	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 
 func _ao_sair() -> void:
 	sair.emit()
+	get_tree().paused = false
 	get_tree().change_scene_to_file(CAMINHO_MENU)
 
 
