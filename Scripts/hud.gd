@@ -6,6 +6,11 @@ extends CanvasLayer
 ## o export abaixo é só a última exibida (fallback de inicialização).
 @export var quantidade_comida: int = 0
 
+## Efeito de "pouca sanidade": dessatura/tinge de vermelho a tela e mostra
+## frases de desprezo quando o jogador está com a vida baixa. Some quando a
+## sanidade sobe (ex.: cura descansando no banquinho). Criado em código.
+var _efeito_sanidade: Node
+
 @onready var barra_vida: Control = $Interface/MarginContainer/Linha/BarraVida
 @onready var texto_comida: Label = $Interface/Comida/Quantidade
 @onready var power_ups: Control = $Interface/MarginContainer2/ColunaPoderes/PowerUps
@@ -21,6 +26,13 @@ var _timer_esconder_sprint: Timer
 
 
 func _ready() -> void:
+	# Efeito de "pouca sanidade": adicionado à raiz da HUD; cria seus próprios
+	# CanvasLayers (filtro abaixo da HUD, frase acima) e é dirigido por
+	# vida_alterada. Pode ser desligado via set_ativo quando a HUD está oculta.
+	_efeito_sanidade = preload("res://Scripts/efeito_sanidade.gd").new()
+	_efeito_sanidade.name = "EfeitoSanidade"
+	add_child(_efeito_sanidade)
+
 	# Comida é persistida entre fases (power_ups.cfg); mostra a carga salva.
 	definir_comida(ConfiguracoesGlobais.obter_comida())
 
@@ -60,8 +72,12 @@ func conectar_jogador() -> void:
 		return
 
 	_jogador = jogadores.front()
+	if _efeito_sanidade and _efeito_sanidade.has_method("set_ativo"):
+		# Cenas de boss/cutscene que escondem a HUD não devem mostrar o efeito.
+		_efeito_sanidade.set_ativo(_jogador.get("mostrar_hud") is bool and _jogador.mostrar_hud)
 	if _jogador.has_signal("vida_alterada"):
 		_jogador.vida_alterada.connect(_ao_alterar_vida)
+		_jogador.vida_alterada.connect(_ao_alterar_vida_efeito)
 	if _jogador.has_signal("comida_alterada"):
 		_jogador.comida_alterada.connect(_ao_alterar_comida)
 	if _jogador.has_signal("sprint_alterado"):
@@ -86,10 +102,18 @@ func conectar_jogador() -> void:
 	var maxima: int = _jogador.obter_vida_maxima() if _jogador.has_method("obter_vida_maxima") else 100
 	var atual: int = _jogador.get("vida") if _jogador.get("vida") != null else maxima
 	_ao_alterar_vida(atual, maxima)
+	if _efeito_sanidade and _efeito_sanidade.has_method("atualizar_vida"):
+		_efeito_sanidade.atualizar_vida(atual, maxima)
 
 
 func _ao_alterar_vida(atual: int, maxima: int) -> void:
 	barra_vida.definir_vida(atual, maxima)
+
+
+## Encaminha mudanças de vida ao efeito de "pouca sanidade" (filtro + frases).
+func _ao_alterar_vida_efeito(atual: int, maxima: int) -> void:
+	if _efeito_sanidade and _efeito_sanidade.has_method("atualizar_vida"):
+		_efeito_sanidade.atualizar_vida(atual, maxima)
 
 
 func _ao_alterar_comida(quantidade: int) -> void:

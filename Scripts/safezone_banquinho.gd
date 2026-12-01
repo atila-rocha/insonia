@@ -14,10 +14,25 @@ var player_referencia: CharacterBody2D = null
 var esta_sentado: bool = false
 var em_transicao: bool = false
 
+## Quanto de sanidade(=vida) o jogador recupera por "tick" enquanto descansa.
+const CURA_POR_TICK := 4
+## Intervalo entre curas enquanto sentado (segundos).
+const INTERVALO_CURA := 0.9
+
+var _timer_cura: Timer
+
 func _ready() -> void:
+	_cria_timer_cura()
 	if sprite_sentado:
 		sprite_sentado.visible = false
 	_atualizar_label()
+
+func _cria_timer_cura() -> void:
+	_timer_cura = Timer.new()
+	_timer_cura.one_shot = false
+	_timer_cura.wait_time = INTERVALO_CURA
+	_timer_cura.timeout.connect(_curar_jogador)
+	add_child(_timer_cura)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("jogador") and body is CharacterBody2D:
@@ -62,6 +77,9 @@ func executar_teleporte() -> void:
 	em_transicao = false
 
 func _entrar_modo_sentado() -> void:
+	# Enquanto sentado, o jogador recupera sanidade aos poucos (cura).
+	if _timer_cura:
+		_timer_cura.start()
 	if player_referencia:
 		if player_referencia.has_method("definir_descanso"):
 			player_referencia.definir_descanso(true)
@@ -76,6 +94,8 @@ func _entrar_modo_sentado() -> void:
 			sprite_sentado.play(nome_animacao_sentado)
 
 func _sair_modo_sentado() -> void:
+	if _timer_cura:
+		_timer_cura.stop()
 	if sprite_sentado:
 		sprite_sentado.stop()
 		sprite_sentado.visible = false
@@ -96,6 +116,18 @@ func _sair_modo_sentado() -> void:
 	if not overlaps_body(player_referencia):
 		player_na_area = false
 		player_referencia = null
+
+
+## Aplica um tick de cura no jogador sentado, se ele ainda existir e estiver aí.
+func _curar_jogador() -> void:
+	if not esta_sentado:
+		_timer_cura.stop()
+		return
+	if player_referencia == null or not is_instance_valid(player_referencia):
+		_timer_cura.stop()
+		return
+	if player_referencia.has_method("recuperar_sanidade"):
+		player_referencia.recuperar_sanidade(CURA_POR_TICK)
 
 func _atualizar_label() -> void:
 	if not label_interagir:

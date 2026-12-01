@@ -426,6 +426,20 @@ func obter_vida_maxima() -> int:
 	return VIDA_MAXIMA
 
 
+## Recupera sanidade(=vida) até o máximo. Emite vida_alterada (o HUD e o efeito
+## de "pouca sanidade" reagem sozinhos quando a vida sobe e sai da zona crítica).
+func recuperar_sanidade(pontos: int) -> void:
+	if vida <= 0:
+		return
+	var novo := mini(vida + pontos, VIDA_MAXIMA)
+	if novo == vida:
+		return
+	vida = novo
+	vida_alterada.emit(vida, VIDA_MAXIMA)
+	if has_node("BarraVida"):
+		$BarraVida.definir_vida(vida, VIDA_MAXIMA)
+
+
 ## Retorna o estado atual do Sprint para a HUD sincronizar ao conectar.
 func obter_estado_sprint() -> Dictionary:
 	return {
