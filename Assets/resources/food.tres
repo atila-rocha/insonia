@@ -7,7 +7,7 @@
 script = ExtResource("1_tef5y")
 id = &"food"
 nome = "Comida"
-descricao = "Você ganha uma comida. Use quando o perseguidor estiver atrás de você. Ele vai parar para comer."
+descricao = "Leo ganha uma porção de comida. Pressione F para arremessá-la: o perseguidor para para comer e Leo ganha tempo para escapar. A carga é mantida entre as fases."
 icone = ExtResource("1_nlatb")
 bonus_comida = 1
 metadata/_custom_type_script = "uid://dgd712x4ftc3s"

@@ -7,7 +7,7 @@
 script = ExtResource("1_jilja")
 id = &"light"
 nome = "Lanterna"
-descricao = "A lanterna aumenta o seu campo de visão."
+descricao = "Aumenta o raio do holofote em 1.15x. O bônus é permanente e acumula com as escolhas das fases anteriores."
 icone = ExtResource("1_j1mmp")
 bonus_raio = 80.0
 metadata/_custom_type_script = "uid://dgd712x4ftc3s"

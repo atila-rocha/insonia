@@ -1,9 +1,14 @@
 [gd_resource type="Resource" script_class="EntradaCodex" format=3 uid="uid://c07a2iha5n3h0"]
 
 [ext_resource type="Script" uid="uid://cta5kui4vhqkh" path="res://Scripts/entrada_codex.gd" id="1_5q82l"]
+[ext_resource type="Texture2D" uid="uid://deekhd36jt22h" path="res://Sprite/Formiga/walk/ant_walk_1.png" id="2_retrato"]
 
 [resource]
 script = ExtResource("1_5q82l")
 id = &"formiga"
 nome = "FORMIGA"
+retrato = ExtResource("2_retrato")
+representa = "Pensamentos menores e repetitivos que se multiplicam quando Leo está exausto — pequenos incômodos que, somados, tiram o foco."
+comportamento = "Inimiga comum a todas as fases. Patrulha o chão de um lado para o outro e muda de direção ao bater em obstáculos. Não persegue Leo, mas atrapalha o caminho."
+fraqueza = "Um pulo em cima elimina a formiga. Encostar nela de lado causa dano à sanidade."
 metadata/_custom_type_script = "uid://cta5kui4vhqkh"

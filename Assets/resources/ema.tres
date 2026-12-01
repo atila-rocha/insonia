@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="EntradaCodex" format=3 uid="uid://q317m7hbwllf"]
 
 [ext_resource type="Script" uid="uid://cta5kui4vhqkh" path="res://Scripts/entrada_codex.gd" id="1_c4fji"]
+[ext_resource type="Texture2D" uid="uid://c76kwoqn54qm4" path="res://Sprite/Sprite ema/correr/frames/passaro_corrida_01.png" id="2_retrato"]
 
 [resource]
 script = ExtResource("1_c4fji")
 id = &"ema"
 nome = "EMA"
-representa = "Manifestação do excesso de preocupação e cobrança do projeto de Leo. Monstro feito de névoa e ansiedade."
-comportamento = "Persegue em alta velocidade, em linha reta. Possui alta inércia, demorando para frear ou inverter o sentido."
-fraqueza = "Mudanças bruscas de direção."
+retrato = ExtResource("2_retrato")
+representa = "Excesso de preocupação que se revela cuidado. Uma sombra imponente feita de névoa e ansiedade, que esconde a forma amigável revelada no fim."
+comportamento = "Bate o pé e, após um breve aviso, corre em linha reta numa investida muito rápida, quicando nas bordas da arena até parar."
+fraqueza = "A direção da investida é escolhida no início: pular ou sair da linha faz a ema passar direto. Após a corrida, ela fica parada e vulnerável."
 metadata/_custom_type_script = "uid://cta5kui4vhqkh"

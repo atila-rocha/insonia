@@ -1,9 +1,14 @@
 [gd_resource type="Resource" script_class="EntradaCodex" format=3 uid="uid://bw84x2jg6encu"]
 
 [ext_resource type="Script" uid="uid://cta5kui4vhqkh" path="res://Scripts/entrada_codex.gd" id="1_jvhea"]
+[ext_resource type="Texture2D" uid="uid://beag0mgw7y6e5" path="res://Sprite/Sprites rato/Sprite_1/gamba_01.png" id="2_retrato"]
 
 [resource]
 script = ExtResource("1_jvhea")
 id = &"gamba"
 nome = "GAMBÁ"
+retrato = ExtResource("2_retrato")
+representa = "Defesa e isolamento: o impulso de se fechar e rolar para longe de tudo quando o mundo aperta."
+comportamento = "Patrulha de um lado para o outro e, de tempos em tempos, enrola-se e rola em linha reta pelo chão, com um aviso antes de acelerar."
+fraqueza = "Durante o rolamento não muda de direção: desviar do trajeto basta. A pausa depois de desenrolar é a melhor janela para atacar."
 metadata/_custom_type_script = "uid://cta5kui4vhqkh"

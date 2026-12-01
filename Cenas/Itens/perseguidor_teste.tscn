@@ -1,24 +1,23 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://dyxsy1uancq5y"]
 
-[ext_resource type="Script" path="res://Scripts/perseguidor_teste.gd" id="1_perseg"]
+[ext_resource type="Script" uid="uid://c4vmxlp7ipr6y" path="res://Scripts/perseguidor_teste.gd" id="1_perseg"]
 [ext_resource type="FontFile" uid="uid://hc2kfubhedw2" path="res://Assets/Fonts/Tiny5/static/Tiny5-Regular.ttf" id="2_fonte"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
 size = Vector2(36, 56)
 
-[node name="PerseguidorTeste" type="CharacterBody2D"]
+[node name="PerseguidorTeste" type="CharacterBody2D" unique_id=815573496]
 collision_layer = 4
-collision_mask = 1
 script = ExtResource("1_perseg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2144547071]
 shape = SubResource("RectangleShape2D_corpo")
 
-[node name="Visual" type="Polygon2D" parent="."]
+[node name="Visual" type="Polygon2D" parent="." unique_id=1488687365]
 color = Color(0.35, 0.1, 0.1, 1)
 polygon = PackedVector2Array(-18, 28, 18, 28, 18, -28, -18, -28)
 
-[node name="Rotulo" type="Label" parent="."]
+[node name="Rotulo" type="Label" parent="." unique_id=745897044]
 offset_left = -80.0
 offset_top = -70.0
 offset_right = 80.0

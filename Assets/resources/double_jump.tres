@@ -7,7 +7,7 @@
 script = ExtResource("1_rsr0d")
 id = &"double"
 nome = "Pulo Duplo"
-descricao = "Permite que Leo fazer o pulo duplo para alcançar novos"
+descricao = "Permite que Leo faça um segundo pulo no ar, alcançando plataformas mais altas e abrindo novas rotas. O segundo pulo só pode ser usado uma vez até tocar o chão."
 icone = ExtResource("1_tbpfd")
 bonus_pulo_duplo = true
 metadata/_custom_type_script = "uid://dgd712x4ftc3s"

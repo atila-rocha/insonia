@@ -19,6 +19,13 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.65882355, 0.72156864, 0.78431374, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_retrato"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.22745098, 0.26666668, 0.3137255, 1)
+
 [node name="Codex" type="Control" unique_id=2034193592]
 process_mode = 3
 layout_mode = 3
@@ -93,10 +100,16 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="ImagemPlaceholder" type="ColorRect" parent="Painel/Margem/Coluna/Corpo/Detalhe" unique_id=88980671]
-custom_minimum_size = Vector2(0, 120)
+[node name="RetratoMoldura" type="PanelContainer" parent="Painel/Margem/Coluna/Corpo/Detalhe" unique_id=88980671]
+custom_minimum_size = Vector2(0, 140)
 layout_mode = 2
-color = Color(0.22745098, 0.26666668, 0.3137255, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_retrato")
+
+[node name="Retrato" type="TextureRect" parent="Painel/Margem/Coluna/Corpo/Detalhe/RetratoMoldura"]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="NomeLabel" type="Label" parent="Painel/Margem/Coluna/Corpo/Detalhe" unique_id=1740522331]
 unique_name_in_owner = true

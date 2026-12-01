@@ -1,9 +1,14 @@
 [gd_resource type="Resource" script_class="EntradaCodex" format=3 uid="uid://c70pb7lcyb8lm"]
 
 [ext_resource type="Script" uid="uid://cta5kui4vhqkh" path="res://Scripts/entrada_codex.gd" id="1_dbcu7"]
+[ext_resource type="Texture2D" uid="uid://cuboduoocay1h" path="res://Sprite/Sprite pombo/Sprite_1/voar_01.png" id="2_retrato"]
 
 [resource]
 script = ExtResource("1_dbcu7")
 id = &"pombo"
 nome = "POMBO"
+retrato = ExtResource("2_retrato")
+representa = "Excesso de pensamentos acelerados e ansiedade: uma revoada que não para de se mover e ataca quando Leo tenta respirar."
+comportamento = "Ronda o alto da arena e, após um breve aviso, mergulha em direção ao ponto onde Leo estava, ficando baixo por um instante antes de subir de novo."
+fraqueza = "O alvo do mergulho é travado no início do ataque: sair do lugar faz o pombo errar. Enquanto está pairando baixo, fica vulnerável a pulos e lápis."
 metadata/_custom_type_script = "uid://cta5kui4vhqkh"

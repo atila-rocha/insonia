@@ -6,6 +6,7 @@ signal fechado
 
 @onready var lista: VBoxContainer = %ListaEntradas
 @onready var nome_label: Label = %NomeLabel
+@onready var retrato: TextureRect = %Retrato
 @onready var texto: RichTextLabel = %TextoDetalhe
 @onready var botao_sair: Button = %BotaoSair
 
@@ -61,6 +62,7 @@ func _marcar_botao(botao: Button) -> void:
 
 func _mostrar_entrada(entrada: EntradaCodex) -> void:
 	nome_label.text = entrada.nome
+	retrato.texture = entrada.retrato
 	texto.text = (
 		"[color=%s]O QUE REPRESENTA[/color]\n%s\n\n"
 		+ "[color=%s]COMPORTAMENTO[/color]\n%s\n\n"

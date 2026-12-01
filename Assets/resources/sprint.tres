@@ -7,7 +7,7 @@
 script = ExtResource("1_s8mlh")
 id = &"sprint"
 nome = "Corrida"
-descricao = "Permite o Leo a correr por um tempo mas cuidado, ele cansa e tem que esperar um pouco para ele correr denovo"
+descricao = "Ao segurar Shift enquanto se move, Leo corre por 5 segundos. Depois precisa descansar por 30 segundos antes de correr novamente."
 icone = ExtResource("1_6jr1e")
 duracao_sprint = 5.0
 cooldown_sprint = 30.0
