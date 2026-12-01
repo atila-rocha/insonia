@@ -4,7 +4,7 @@ signal vida_alterada(atual: int, maxima: int)
 
 enum Estado { PATRULHANDO, COMECANDO_A_ROLAR, ROLANDO, DESENROLANDO }
 
-@export var vida_maxima: int = 480
+@export var vida_maxima: int = 340
 
 ## Limites de patrulha em coordenadas globais. Se ficarem em (0, 0)
 ## o boss usa automaticamente as bordas da tela.

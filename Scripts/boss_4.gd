@@ -4,7 +4,7 @@ signal vida_alterada(atual: int, maxima: int)
 
 enum Estado { PATRULHANDO, PREPARANDO_ATAQUE, ATACANDO }
 
-@export var vida_maxima: int = 250
+@export var vida_maxima: int = 260
 
 @export var velocidade_patrulha: float = 110.0
 

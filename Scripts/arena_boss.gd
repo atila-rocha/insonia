@@ -27,9 +27,18 @@ var _venceu := false
 
 func _ready() -> void:
 	_porta = find_child("Porta_Interagivel", true, false) as Area2D
+	_ligar_game_over.call_deferred()
+
+	# Se o chefe já morreu nesta sessão (jogador voltou da tela de vitória /
+	# power-up), não recria a luta: só deixa a porta destrancada esperando
+	# o jogador ir até ela e interagir.
+	if ConfiguracoesGlobais.chefe_foi_derrotado(scene_file_path):
+		_venceu = true
+		_trancar_porta(false)
+		return
+
 	_trancar_porta(true)
 	_criar_boss()
-	_ligar_game_over.call_deferred()
 
 
 func _criar_boss() -> void:
@@ -72,15 +81,15 @@ func _vitoria() -> void:
 	_trancar_porta(false)
 	if _barra:
 		_barra.get_parent().queue_free()
+	ConfiguracoesGlobais.marcar_chefe_derrotado(scene_file_path)
+
 	await get_tree().create_timer(1.0).timeout
-	var proxima := ""
-	if _porta and "proxima_cena" in _porta:
-		proxima = _porta.proxima_cena
-		var estado := get_node_or_null("/root/EstadoFase")
-		if estado and "id_spawn_destino" in _porta:
-			estado.spawn_alvo = _porta.id_spawn_destino
+
+	# Depois do power-up, volta pra esta mesma cena (não direto pra porta):
+	# o chefe já morreu e a porta já está destrancada, então o jogador anda
+	# até ela e interage por conta própria pra seguir pra próxima fase.
 	var tela := CENA_VITORIA.instantiate()
-	tela.proxima_cena = proxima
+	tela.proxima_cena = scene_file_path
 	add_child(tela)
 
 

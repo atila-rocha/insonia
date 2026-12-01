@@ -35,6 +35,20 @@ var tem_pulo_duplo: bool = false
 ## Persistido em power_ups.cfg; fica ativo entre fases.
 var tem_sprint: bool = false
 
+## Quais arenas/fases (pelo scene_file_path) já tiveram o chefe derrotado
+## nesta sessão. Ao reabrir a cena (depois da tela de vitória e do power-up),
+## o arena_boss.gd consulta isso para não recriar o chefe e já destrancar a
+## porta, deixando o jogador andar até ela por conta própria.
+var chefes_derrotados: Dictionary = {}
+
+## Marca que o chefe desta cena já foi derrotado.
+func marcar_chefe_derrotado(cena: String) -> void:
+	chefes_derrotados[cena] = true
+
+## Retorna true se o chefe desta cena já foi derrotado nesta sessão.
+func chefe_foi_derrotado(cena: String) -> bool:
+	return chefes_derrotados.get(cena, false)
+
 ## Salva a cena de destino para ir depois de escolher o power-up.
 func salvar_proxima_cena(caminho: String) -> void:
 	proxima_cena = caminho

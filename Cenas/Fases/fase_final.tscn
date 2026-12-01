@@ -6,8 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="4_q1j2l"]
 [ext_resource type="PackedScene" uid="uid://d01tdolmknu05" path="res://Cenas/Blocos_Especiais/escada.tscn" id="5_hmfei"]
 [ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="6_jfnlt"]
+[ext_resource type="Script" path="res://Scripts/arena_boss.gd" id="90_arena"]
+[ext_resource type="PackedScene" uid="uid://cptlwuw5x0pit" path="res://Cenas/Bosses/boss_5.tscn" id="91_boss"]
 
 [node name="fase_final" type="Node2D" unique_id=521394910]
+script = ExtResource("90_arena")
+cena_boss = ExtResource("91_boss")
+posicao_boss = Vector2(550, 588)
+limite_esquerdo = 150.0
+limite_direito = 1000.0
 
 [node name="Background" type="Node2D" parent="." unique_id=579420883]
 
@@ -34,6 +41,7 @@ tile_set = ExtResource("3_8knwd")
 [node name="Porta_Interagivel" parent="Elementos_Interativos" unique_id=1696746680 instance=ExtResource("4_q1j2l")]
 position = Vector2(2341, 567)
 scale = Vector2(1.5, 2)
+proxima_cena = "res://Cenas/Cutscenes/cutscene_final.tscn"
 
 [node name="Escada" parent="Elementos_Interativos" unique_id=1722730575 node_paths=PackedStringArray("destino") instance=ExtResource("5_hmfei")]
 position = Vector2(1131, 517)
