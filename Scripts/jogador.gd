@@ -8,7 +8,8 @@ signal game_over
 const SPEED = 300.0
 const JUMP_VELOCITY = -530.0
 const VIDA_MAXIMA = 100
-const COOLDOWN_ARREMESSO = 1.5
+## Tempo de recarga entre um lápis e outro (segundos).
+const COOLDOWN_ARREMESSO = 0.5
 const DANO_PULO = 8
 
 ## Velocidade quando o Sprint está ativo (maior que SPEED).
@@ -83,6 +84,7 @@ var _tamanho_referencia: Vector2
 
 
 func _ready() -> void:
+	_criar_mira()
 	add_to_group("jogador")
 	_camada_colisao_original = collision_layer
 	_mascara_colisao_original = collision_mask
@@ -195,12 +197,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, velocidade_atual)
 
-# --- LÃ“GICA DE DESCIDA DA PLATAFORMA ONE-WAY ---
-	# Se o jogador estiver no chÃ£o E pressionar a tecla para baixo:
-	if is_on_floor() and Input.is_action_pressed("ui_down"):
-		# Desativa temporariamente a colisÃ£o com plataformas One-Way usando set_collision_layer_value 
-		# ou movendo o player ligeiramente para baixo para desencaixar da plataforma:
-		position.y += 2
+# --- DESCER DA TÁBUA DE MADEIRA (plataforma one-way) ---
+	# S ou seta para baixo em cima de uma tábua: o Leo atravessa ela por
+	# um instante. No chão normal não faz nada (antes ele afundava 2px por frame).
+	if is_on_floor() and (Input.is_action_just_pressed("ui_down") or Input.is_physical_key_pressed(KEY_S) and not _descendo_tabua):
+		_descer_da_tabua()
 	# -----------------------------------------------
 
 	move_and_slide()
@@ -213,6 +214,48 @@ func _physics_process(delta: float) -> void:
 		_verificar_pulo_em_inimigo()
 
 	_atualizar_animacao()
+
+
+var _descendo_tabua := false
+
+
+## Tábua (corpo com colisão one-way) em que o Leo está pisando, ou null.
+func _tabua_sob_os_pes() -> PhysicsBody2D:
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		if c.get_normal().y > -0.7:
+			continue
+		var forma = c.get_collider_shape()
+		if forma is CollisionShape2D and forma.one_way_collision and c.get_collider() is PhysicsBody2D:
+			return c.get_collider()
+	return null
+
+
+func _descer_da_tabua() -> void:
+	var tabua := _tabua_sob_os_pes()
+	if tabua == null:
+		return
+	_descendo_tabua = true
+	add_collision_exception_with(tabua)
+	position.y += 2.0
+	velocity.y = maxf(velocity.y, 60.0)
+	await get_tree().create_timer(0.3).timeout
+	if is_instance_valid(tabua) and is_inside_tree():
+		remove_collision_exception_with(tabua)
+	_descendo_tabua = false
+
+
+## Mira laranja no lugar da seta do mouse (Scripts/mira.gd).
+func _criar_mira() -> void:
+	var camada := CanvasLayer.new()
+	camada.name = "CamadaMira"
+	camada.layer = 100
+	var mira := Node2D.new()
+	mira.name = "Mira"
+	mira.set_script(load("res://Scripts/mira.gd"))
+	mira.jogador = self
+	camada.add_child(mira)
+	add_child(camada)
 
 
 func _atualizar_animacao() -> void:
@@ -365,16 +408,19 @@ func arremessar() -> void:
 		lapis.velocidade_y = -velocidade_lancamento_vertical
 		lapis.rotation = -PI / 2.0
 	else:
-		# Sai do centro do corpo do jogador (centro do sprite), nÃ£o da origem
-		# do CharacterBody2D, que fica deslocada acima/Ã  esquerda do corpo.
-		lapis.global_position = _sprite.global_position + Vector2(direcao_olhando * 15.0, 0.0)
-		lapis.direcao = direcao_olhando
-
-		# Se o jogador estiver no ar, o lÃ¡pis segue uma trajetÃ³ria de
-		# lanÃ§amento horizontal (velocidade horizontal constante + gravidade
-		# puxando para baixo). No chÃ£o, o lÃ¡pis segue em linha reta.
-		if not is_on_floor():
-			lapis.usar_gravidade = true
+		# Mira com o mouse: o lápis sai do centro do corpo e voa em linha reta
+		# na direção do cursor. O Leo vira para o lado em que está mirando.
+		var origem := _sprite.global_position
+		var mira := get_global_mouse_position() - origem
+		if mira.length() < 4.0:
+			mira = Vector2(direcao_olhando, 0.0)
+		mira = mira.normalized()
+		if absf(mira.x) > 0.05:
+			direcao_olhando = signf(mira.x)
+			_sprite.flip_h = direcao_olhando < 0.0
+		lapis.global_position = origem + mira * 15.0
+		lapis.velocidade_vetor = mira * lapis.velocidade
+		lapis.rotation = mira.angle()
 
 
 ## Arremessa 1 comida para distrair o perseguidor (que para para comer).
@@ -417,7 +463,7 @@ func receber_dano(dano: int) -> void:
 		print("Jogador perdeu a sanidade")
 		game_over.emit()
 		queue_free()
-	return
+		return
 
 	_ativar_invencibilidade()
 

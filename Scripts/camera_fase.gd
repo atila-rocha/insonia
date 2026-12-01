@@ -5,6 +5,11 @@ extends Camera2D
 
 ## Margem extra (px) além do mapa que a câmera pode mostrar.
 @export var margem: float = 0.0
+## Mapas do tamanho da tela (as arenas) não precisam de câmera: o desenho do
+## fundo delas é o próprio cenário e fica parado na tela, então a câmera
+## desliga para o chão continuar em cima do desenho. Até quantas vezes o
+## tamanho da tela o mapa é considerado "do tamanho da tela".
+@export var folga_tela_fixa: float = 1.25
 
 
 func _ready() -> void:
@@ -30,6 +35,10 @@ func _ajustar_limites() -> void:
 		area = r if not achou else area.merge(r)
 		achou = true
 	if not achou:
+		return
+	var tela := get_viewport_rect().size
+	if area.size.x <= tela.x * folga_tela_fixa and area.size.y <= tela.y * folga_tela_fixa:
+		enabled = false  # sem câmera: a tela mostra o mapa parado, alinhado ao fundo
 		return
 	area = area.grow(margem)
 	limit_left = int(area.position.x)

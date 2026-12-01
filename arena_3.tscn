@@ -6,8 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://b4m7t36cbsscw" path="res://Cenas/Blocos_Especiais/plataforma_atravessavel.tscn" id="4_5fk5p"]
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="5_457gy"]
 [ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="6_qgbs8"]
+[ext_resource type="Script" path="res://Scripts/arena_boss.gd" id="90_arena"]
+[ext_resource type="PackedScene" uid="uid://nl0wnxwvo16e" path="res://Cenas/Bosses/boss_3.tscn" id="91_boss"]
 
 [node name="Arena_3" type="Node2D" unique_id=556499100]
+script = ExtResource("90_arena")
+cena_boss = ExtResource("91_boss")
+posicao_boss = Vector2(900, 575)
+limite_esquerdo = 80.0
+limite_direito = 1070.0
 
 [node name="Background" type="Node2D" parent="." unique_id=1999551279]
 

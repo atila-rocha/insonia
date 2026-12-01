@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/gato.gd" id="1_gato"]
+[ext_resource type="Texture2D" uid="uid://cxqeseixwvvti" path="res://Sprite/Sprite gato/run/gato_run_01.png" id="r1"]
+[ext_resource type="Texture2D" uid="uid://cma6qw4svi8mu" path="res://Sprite/Sprite gato/run/gato_run_02.png" id="r2"]
+[ext_resource type="Texture2D" uid="uid://cobwc7d5fcai2" path="res://Sprite/Sprite gato/run/gato_run_03.png" id="r3"]
+[ext_resource type="Texture2D" uid="uid://disigfvh46wtn" path="res://Sprite/Sprite gato/run/gato_run_04.png" id="r4"]
+[ext_resource type="Texture2D" uid="uid://dkp1kqls3kuib" path="res://Sprite/Sprite gato/run/gato_run_05.png" id="r5"]
+[ext_resource type="Texture2D" uid="uid://c7ifmtj6jr3th" path="res://Sprite/Sprite gato/run/gato_run_06.png" id="r6"]
+[ext_resource type="Texture2D" uid="uid://bf4f882cc5btk" path="res://Sprite/Sprite gato/run/gato_run_07.png" id="r7"]
+[ext_resource type="Texture2D" uid="uid://bkape7vp0y2kt" path="res://Sprite/Sprite gato/run/gato_run_08.png" id="r8"]
+[ext_resource type="Texture2D" uid="uid://n50e5jlnfw4a" path="res://Sprite/Sprite gato/attack/gato_attack_01.png" id="a1"]
+[ext_resource type="Texture2D" uid="uid://cmrpeyvortsgj" path="res://Sprite/Sprite gato/attack/gato_attack_02.png" id="a2"]
+[ext_resource type="Texture2D" uid="uid://dks8dkkxs3otr" path="res://Sprite/Sprite gato/attack/gato_attack_03.png" id="a3"]
+[ext_resource type="Texture2D" uid="uid://cebhhdh8a7hex" path="res://Sprite/Sprite gato/attack/gato_attack_04.png" id="a4"]
+[ext_resource type="Texture2D" uid="uid://daxcw7mk3lek2" path="res://Sprite/Sprite gato/attack/gato_attack_05.png" id="a5"]
+[ext_resource type="Texture2D" uid="uid://b18p7napsv7jn" path="res://Sprite/Sprite gato/attack/gato_attack_06.png" id="a6"]
+[ext_resource type="Texture2D" uid="uid://qnw4kh52qa1e" path="res://Sprite/Sprite gato/attack/gato_attack_07.png" id="a7"]
+[ext_resource type="Texture2D" uid="uid://cgbgvdr6rrh1p" path="res://Sprite/Sprite gato/attack/gato_attack_08.png" id="a8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gato"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("r1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("r1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r8")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("a1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("a8")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 14.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gato"]
+size = Vector2(38, 32)
+
+[node name="Gato" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_gato")
+velocidade = 150.0
+velocidade_agressiva = 210.0
+distancia_patrulha = 180.0
+sprite_olha_para_direita = true
+raio_deteccao = 380.0
+raio_perda = 600.0
+dano = 20
+raio_contato = 34.0
+vida = 45
+atravessa_paredes = false
+posicao_olhos = Vector2(23, -3)
+mostrar_estado = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_gato")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_gato")

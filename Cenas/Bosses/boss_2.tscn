@@ -1,33 +1,33 @@
 [gd_scene format=3 uid="uid://1ok0grdnxj4e"]
 
 [ext_resource type="Script" uid="uid://bfg138ooft6ww" path="res://Scripts/boss_2.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://cuboduoocay1h" path="res://Sprite/S]prite pombo/Sprite_1/voar_01.png" id="2_voar01"]
-[ext_resource type="Texture2D" uid="uid://0qxcgr47pcei" path="res://Sprite/S]prite pombo/Sprite_1/voar_02.png" id="3_voar02"]
-[ext_resource type="Texture2D" uid="uid://b6mdrjs2ysaot" path="res://Sprite/S]prite pombo/Sprite_1/voar_03.png" id="4_voar03"]
-[ext_resource type="Texture2D" uid="uid://cbv6aw1eudlg2" path="res://Sprite/S]prite pombo/Sprite_1/voar_04.png" id="5_voar04"]
-[ext_resource type="Texture2D" uid="uid://ocqndoymner1" path="res://Sprite/S]prite pombo/Sprite_1/voar_05.png" id="6_voar05"]
-[ext_resource type="Texture2D" uid="uid://dg8ei8155286a" path="res://Sprite/S]prite pombo/Sprite_1/voar_06.png" id="7_voar06"]
-[ext_resource type="Texture2D" uid="uid://dgajvn4w43vqg" path="res://Sprite/S]prite pombo/Sprite_1/voar_07.png" id="8_voar07"]
-[ext_resource type="Texture2D" uid="uid://cq1jxnwjtyp02" path="res://Sprite/S]prite pombo/Sprite_1/voar_08.png" id="9_voar08"]
-[ext_resource type="Texture2D" uid="uid://j8baxs5ua05x" path="res://Sprite/S]prite pombo/Sprite_1/voar_09.png" id="10_voar09"]
-[ext_resource type="Texture2D" uid="uid://d2g8mexsy573l" path="res://Sprite/S]prite pombo/Sprite_1/voar_10.png" id="11_voar10"]
-[ext_resource type="Texture2D" uid="uid://db7laq23vle38" path="res://Sprite/S]prite pombo/Sprite_1/voar_11.png" id="12_voar11"]
-[ext_resource type="Texture2D" uid="uid://b54t7ya126ynx" path="res://Sprite/S]prite pombo/Sprite_1/voar_12.png" id="13_voar12"]
-[ext_resource type="Texture2D" uid="uid://dsjtb2bbuobax" path="res://Sprite/S]prite pombo/Sprite_1/voar_13.png" id="14_voar13"]
-[ext_resource type="Texture2D" uid="uid://346moe1b7qoy" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_01.png" id="15_merg01"]
-[ext_resource type="Texture2D" uid="uid://c8hvhkvk3yd0s" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_02.png" id="16_merg02"]
-[ext_resource type="Texture2D" uid="uid://c3s2aams2px1b" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_03.png" id="17_merg03"]
-[ext_resource type="Texture2D" uid="uid://ddd8gagjr2yhv" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_04.png" id="18_merg04"]
-[ext_resource type="Texture2D" uid="uid://qtjao41v5ws1" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_05.png" id="19_merg05"]
-[ext_resource type="Texture2D" uid="uid://bw5lq2xfia501" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_06.png" id="20_merg06"]
-[ext_resource type="Texture2D" uid="uid://blhfwjwdps5un" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_07.png" id="21_merg07"]
-[ext_resource type="Texture2D" uid="uid://cjqcntokk5q2l" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_08.png" id="22_merg08"]
-[ext_resource type="Texture2D" uid="uid://c1yb46xm50grg" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_09.png" id="23_merg09"]
-[ext_resource type="Texture2D" uid="uid://c08yj88x7ffyk" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_10.png" id="24_merg10"]
-[ext_resource type="Texture2D" uid="uid://dvlpq4rps26qy" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_11.png" id="25_merg11"]
-[ext_resource type="Texture2D" uid="uid://bvoshdumspgjk" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_12.png" id="26_merg12"]
-[ext_resource type="Texture2D" uid="uid://b1m77cebn5yct" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_13.png" id="27_merg13"]
-[ext_resource type="Texture2D" uid="uid://cp1nqe2yku2l3" path="res://Sprite/S]prite pombo/Sprite_2/ataque_mergulho_14.png" id="28_merg14"]
+[ext_resource type="Texture2D" uid="uid://cuboduoocay1h" path="res://Sprite/Sprite pombo/Sprite_1/voar_01.png" id="2_voar01"]
+[ext_resource type="Texture2D" uid="uid://0qxcgr47pcei" path="res://Sprite/Sprite pombo/Sprite_1/voar_02.png" id="3_voar02"]
+[ext_resource type="Texture2D" uid="uid://b6mdrjs2ysaot" path="res://Sprite/Sprite pombo/Sprite_1/voar_03.png" id="4_voar03"]
+[ext_resource type="Texture2D" uid="uid://cbv6aw1eudlg2" path="res://Sprite/Sprite pombo/Sprite_1/voar_04.png" id="5_voar04"]
+[ext_resource type="Texture2D" uid="uid://ocqndoymner1" path="res://Sprite/Sprite pombo/Sprite_1/voar_05.png" id="6_voar05"]
+[ext_resource type="Texture2D" uid="uid://dg8ei8155286a" path="res://Sprite/Sprite pombo/Sprite_1/voar_06.png" id="7_voar06"]
+[ext_resource type="Texture2D" uid="uid://dgajvn4w43vqg" path="res://Sprite/Sprite pombo/Sprite_1/voar_07.png" id="8_voar07"]
+[ext_resource type="Texture2D" uid="uid://cq1jxnwjtyp02" path="res://Sprite/Sprite pombo/Sprite_1/voar_08.png" id="9_voar08"]
+[ext_resource type="Texture2D" uid="uid://j8baxs5ua05x" path="res://Sprite/Sprite pombo/Sprite_1/voar_09.png" id="10_voar09"]
+[ext_resource type="Texture2D" uid="uid://d2g8mexsy573l" path="res://Sprite/Sprite pombo/Sprite_1/voar_10.png" id="11_voar10"]
+[ext_resource type="Texture2D" uid="uid://db7laq23vle38" path="res://Sprite/Sprite pombo/Sprite_1/voar_11.png" id="12_voar11"]
+[ext_resource type="Texture2D" uid="uid://b54t7ya126ynx" path="res://Sprite/Sprite pombo/Sprite_1/voar_12.png" id="13_voar12"]
+[ext_resource type="Texture2D" uid="uid://dsjtb2bbuobax" path="res://Sprite/Sprite pombo/Sprite_1/voar_13.png" id="14_voar13"]
+[ext_resource type="Texture2D" uid="uid://346moe1b7qoy" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_01.png" id="15_merg01"]
+[ext_resource type="Texture2D" uid="uid://c8hvhkvk3yd0s" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_02.png" id="16_merg02"]
+[ext_resource type="Texture2D" uid="uid://c3s2aams2px1b" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_03.png" id="17_merg03"]
+[ext_resource type="Texture2D" uid="uid://ddd8gagjr2yhv" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_04.png" id="18_merg04"]
+[ext_resource type="Texture2D" uid="uid://qtjao41v5ws1" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_05.png" id="19_merg05"]
+[ext_resource type="Texture2D" uid="uid://bw5lq2xfia501" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_06.png" id="20_merg06"]
+[ext_resource type="Texture2D" uid="uid://blhfwjwdps5un" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_07.png" id="21_merg07"]
+[ext_resource type="Texture2D" uid="uid://cjqcntokk5q2l" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_08.png" id="22_merg08"]
+[ext_resource type="Texture2D" uid="uid://c1yb46xm50grg" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_09.png" id="23_merg09"]
+[ext_resource type="Texture2D" uid="uid://c08yj88x7ffyk" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_10.png" id="24_merg10"]
+[ext_resource type="Texture2D" uid="uid://dvlpq4rps26qy" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_11.png" id="25_merg11"]
+[ext_resource type="Texture2D" uid="uid://bvoshdumspgjk" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_12.png" id="26_merg12"]
+[ext_resource type="Texture2D" uid="uid://b1m77cebn5yct" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_13.png" id="27_merg13"]
+[ext_resource type="Texture2D" uid="uid://cp1nqe2yku2l3" path="res://Sprite/Sprite pombo/Sprite_2/ataque_mergulho_14.png" id="28_merg14"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pombo_corpo"]
 size = Vector2(140, 110)
@@ -127,7 +127,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pombo_dano"]
-size = Vector2(140, 70)
+size = Vector2(140, 97)
 
 [node name="boss_2" type="AnimatableBody2D" unique_id=78532491]
 collision_layer = 4
@@ -147,5 +147,5 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDano" unique_id=1687735703]
-position = Vector2(0, 20)
+position = Vector2(0, 6.5)
 shape = SubResource("RectangleShape2D_pombo_dano")
