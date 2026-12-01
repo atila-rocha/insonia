@@ -8,8 +8,8 @@ signal power_up_confirmado(dados: PowerUpData)
 @export var cena_carta: PackedScene
 
 ## Para testes: garante que a Lanterna (id "light") apareça sempre entre as
-## cartas sorteadas. Desative no Inspector para voltar ao sorteio aleatório.
-@export var garantir_lanterna_no_teste: bool = true
+## cartas sorteadas. Desligado por padrão (comportamento normal: sorteio).
+@export var garantir_lanterna_no_teste: bool = false
 ## Para testes: garante que o Pulo Duplo (id "double") apareça sempre entre as
 ## cartas sorteadas. Tem prioridade sobre garantir_lanterna_no_teste.
 @export var garantir_pulo_duplo_no_teste: bool = false
