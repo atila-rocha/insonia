@@ -48,6 +48,11 @@ var invencivel: bool = false
 var _camada_colisao_original: int
 var _mascara_colisao_original: int
 
+# Se o Pulo Duplo foi desbloqueado (via power-up, persistido entre fases).
+var tem_pulo_duplo: bool = false
+# Se o pulo duplo já foi usado no pulo atual (no ar). Reseta ao tocar o chão.
+var pulo_duplo_usado: bool = false
+
 # Enquanto uma animaÃ§Ã£o de aÃ§Ã£o (ex.: o arremesso vertical) estÃ¡ tocando,
 # a troca automÃ¡tica de idle/run/jump fica pausada atÃ© ela terminar.
 var _acao_em_andamento: bool = false
@@ -79,6 +84,9 @@ func _ready() -> void:
 	if has_node("BarraVida"):
 		$BarraVida.definir_vida_maxima(VIDA_MAXIMA)
 
+	# Pulo duplo: desbloqueado persistido em ConfiguracoesGlobais (entre fases).
+	tem_pulo_duplo = ConfiguracoesGlobais.obter_pulo_duplo()
+
 	# A HUD é irmã deste nó (filha do Node2D raiz da cena do jogador), não
 	# filha dele — por isso a busca precisa passar pelo pai, não por $HUD.
 	var hud := get_parent().get_node_or_null("HUD")
@@ -100,8 +108,15 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor():
+			velocity.y = JUMP_VELOCITY
+			pulo_duplo_usado = false  # novo pulo a partir do chão: libera o duplo
+		elif tem_pulo_duplo and not pulo_duplo_usado:
+			# Pulo duplo: jogador já está no ar e ainda não usou o segundo pulo.
+			velocity.y = JUMP_VELOCITY
+			pulo_duplo_usado = true
+			_fazer_efeito_pulo_duplo()
 
 	# Get the input direction and handle the movement/deceleration.
 	var direction := Input.get_axis("left", "right")
@@ -120,6 +135,10 @@ func _physics_process(delta: float) -> void:
 	# -----------------------------------------------
 
 	move_and_slide()
+
+	# Ao tocar o chão, libera o pulo duplo para o próximo pulo.
+	if is_on_floor():
+		pulo_duplo_usado = false
 
 	if estava_caindo:
 		_verificar_pulo_em_inimigo()
@@ -212,6 +231,30 @@ func _verificar_pulo_em_inimigo() -> void:
 				# Pequeno quique pra cima, pra nÃ£o ficar "grudado" em pÃ© em
 				# cima do inimigo â€” fica mais parecido com o pulo do Mario.
 				velocity.y = JUMP_VELOCITY * 0.5
+
+
+## Efeito visual do pulo duplo: reinicia a animação de "jump" existente (para
+## tocar do início) e dá um flash branco piscando + um estalo de escala no
+## personagem. Não exige novos assets — só reusa o que já está no jogo.
+func _fazer_efeito_pulo_duplo() -> void:
+	# Reinicia a animação de pulo existente para tocar do início.
+	if _sprite.sprite_frames and _sprite.sprite_frames.get_frame_count("jump") > 0:
+		_sprite.play("jump")
+		_sprite.frame = 0
+
+	var cor_original := _sprite.modulate
+	var scale_original := _sprite.scale
+
+	# Piscar branco duas vezes rápido + estalo de escala, tudo sem novos assets.
+	var tween := create_tween()
+	tween.tween_property(_sprite, "modulate", Color.WHITE, 0.0)
+	tween.tween_property(_sprite, "scale", scale_original * 1.15, 0.05)
+	tween.tween_property(_sprite, "modulate", cor_original, 0.05)
+	tween.tween_property(_sprite, "scale", scale_original * 0.9, 0.05)
+	tween.tween_property(_sprite, "modulate", Color.WHITE, 0.05)
+	tween.tween_property(_sprite, "scale", scale_original * 1.15, 0.05)
+	tween.tween_property(_sprite, "modulate", cor_original, 0.05)
+	tween.tween_property(_sprite, "scale", scale_original, 0.1)
 
 
 func _input(event: InputEvent) -> void:

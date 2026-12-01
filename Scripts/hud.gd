@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var barra_vida: Control = $Interface/MarginContainer/Linha/BarraVida
 @onready var texto_comida: Label = $Interface/Comida/Quantidade
 @onready var power_ups: Control = $Interface/MarginContainer2/PowerUps
+@onready var cartao_pulo_duplo: Control = $Interface/MarginContainer2/PowerUps/PuloDuplo
 
 var _jogador: Node
 
@@ -16,6 +17,10 @@ var _jogador: Node
 func _ready() -> void:
 	# Comida é persistida entre fases (power_ups.cfg); mostra a carga salva.
 	definir_comida(ConfiguracoesGlobais.obter_comida())
+
+	# Painel de Pulo Duplo visível apenas se já desbloqueado.
+	cartao_pulo_duplo.visible = ConfiguracoesGlobais.obter_pulo_duplo()
+
 	call_deferred("conectar_jogador")
 	call_deferred("_esconder_power_ups_apos_tempo")
 
@@ -39,6 +44,9 @@ func conectar_jogador() -> void:
 	# Resincroniza com o autoload a cada conexão (a carga pode ter mudado entre
 	# fases ou por um script de teste dar comida inicial).
 	definir_comida(ConfiguracoesGlobais.obter_comida())
+
+	# Mostra o painel de Pulo Duplo apenas se o power-up estiver desbloqueado.
+	cartao_pulo_duplo.visible = ConfiguracoesGlobais.obter_pulo_duplo()
 
 	var maxima: int = _jogador.obter_vida_maxima() if _jogador.has_method("obter_vida_maxima") else 100
 	var atual: int = _jogador.get("vida") if _jogador.get("vida") != null else maxima

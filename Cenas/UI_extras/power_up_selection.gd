@@ -10,6 +10,9 @@ signal power_up_confirmado(dados: PowerUpData)
 ## Para testes: garante que a Lanterna (id "light") apareça sempre entre as
 ## cartas sorteadas. Desative no Inspector para voltar ao sorteio aleatório.
 @export var garantir_lanterna_no_teste: bool = true
+## Para testes: garante que o Pulo Duplo (id "double") apareça sempre entre as
+## cartas sorteadas. Tem prioridade sobre garantir_lanterna_no_teste.
+@export var garantir_pulo_duplo_no_teste: bool = false
 
 @onready var cartas_box: HBoxContainer = %Cartas
 @onready var nome_label: Label = %NomeLabel
@@ -59,6 +62,21 @@ func _sortear_dois() -> Array[PowerUpData]:
 	if pool.size() < 2:
 		push_warning("O pool precisa ter pelo menos 2 power-ups.")
 		return pool.duplicate()
+
+	if garantir_pulo_duplo_no_teste:
+		var pulo_duplo: PowerUpData = null
+		var outros: Array[PowerUpData] = []
+		for dados in pool:
+			if dados.id == &"double":
+				pulo_duplo = dados
+			else:
+				outros.append(dados)
+		if pulo_duplo != null:
+			outros.shuffle()
+			var resultado: Array[PowerUpData] = [pulo_duplo]
+			if not outros.is_empty():
+				resultado.append(outros[0])
+			return resultado
 
 	if garantir_lanterna_no_teste:
 		var lanterna: PowerUpData = null
@@ -153,6 +171,10 @@ func _aplicar_efeito(dados: PowerUpData) -> void:
 		var holofotes := get_tree().get_nodes_in_group("holofote")
 		if not holofotes.is_empty() and holofotes[0].has_method("aumentar_raio"):
 			holofotes[0].aumentar_raio(dados.bonus_raio, 1.0)
+
+	if dados.bonus_pulo_duplo:
+		# Desbloqueia o pulo duplo para o jogador (permanente entre fases).
+		ConfiguracoesGlobais.habilitar_pulo_duplo()
 
 	_ir_para_proxima_cena()
 

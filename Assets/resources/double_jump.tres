@@ -9,4 +9,5 @@ id = &"double"
 nome = "Pulo Duplo"
 descricao = "Permite que Leo fazer o pulo duplo para alcançar novos"
 icone = ExtResource("1_tbpfd")
+bonus_pulo_duplo = true
 metadata/_custom_type_script = "uid://dgd712x4ftc3s"

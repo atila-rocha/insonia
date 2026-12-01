@@ -11,3 +11,6 @@ extends Resource
 ## Bônus de comida (unidades) somado à carga do jogador ao equipar.
 ## Usado pela Comida (food). 0 = não dá comida.
 @export var bonus_comida: int = 0
+## Desbloqueia o pulo duplo para o jogador quando este power-up é equipado.
+## Usado pelo Pulo Duplo (double). true = ativa o pulo duplo.
+@export var bonus_pulo_duplo: bool = false

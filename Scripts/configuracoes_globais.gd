@@ -27,6 +27,10 @@ var bonus_raio_holofote: float = 0.0
 ## arremessar para distrair o perseguidor. Persistida em power_ups.cfg.
 var quantidade_comida: int = 0
 
+## Se o Pulo Duplo está desbloqueado para o jogador.
+## Persistido em power_ups.cfg; fica ativo entre fases.
+var tem_pulo_duplo: bool = false
+
 ## Salva a cena de destino para ir depois de escolher o power-up.
 func salvar_proxima_cena(caminho: String) -> void:
 	proxima_cena = caminho
@@ -51,6 +55,8 @@ func carregar_power_ups() -> void:
 		_salvar_power_ups()
 	if arquivo.has_section_key(SECAO_POWER_UP, "comida"):
 		quantidade_comida = int(arquivo.get_value(SECAO_POWER_UP, "comida"))
+	if arquivo.has_section_key(SECAO_POWER_UP, "pulo_duplo"):
+		tem_pulo_duplo = bool(arquivo.get_value(SECAO_POWER_UP, "pulo_duplo"))
 
 ## Salva o id do power-up escolhido e persiste em disco.
 ## Mantém o bônus acumulado da Lanterna no arquivo.
@@ -107,11 +113,25 @@ func definir_comida(quantidade: int) -> void:
 	_salvar_power_ups()
 
 
+# ---------------- Pulo Duplo ----------------
+
+## Retorna true se o jogador já desbloqueou o pulo duplo.
+func obter_pulo_duplo() -> bool:
+	return tem_pulo_duplo
+
+
+## Desbloqueia o pulo duplo (permanente entre fases) e salva em disco.
+func habilitar_pulo_duplo() -> void:
+	tem_pulo_duplo = true
+	_salvar_power_ups()
+
+
 func _salvar_power_ups() -> void:
 	var arquivo := ConfigFile.new()
 	arquivo.set_value(SECAO_POWER_UP, "escolhido", power_up_escolhido)
 	arquivo.set_value(SECAO_POWER_UP, "bonus_raio", bonus_raio_holofote)
 	arquivo.set_value(SECAO_POWER_UP, "comida", quantidade_comida)
+	arquivo.set_value(SECAO_POWER_UP, "pulo_duplo", tem_pulo_duplo)
 	arquivo.save(CAMINHO_POWER_UPS)
 
 ## Bônus de raio configurado no recurso da Lanterna (light.tres).
