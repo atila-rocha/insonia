@@ -6,16 +6,16 @@
 [ext_resource type="PackedScene" uid="uid://b1jv52p8cq1rw" path="res://Cenas/Blocos_Especiais/porta_interagivel.tscn" id="4_h13j1"]
 [ext_resource type="PackedScene" uid="uid://cuh8ljxrrr573" path="res://Cenas/jogador.tscn" id="5_fwbl5"]
 [ext_resource type="PackedScene" uid="uid://d01tdolmknu05" path="res://Cenas/Blocos_Especiais/escada.tscn" id="6_escada"]
-[ext_resource type="Script" path="res://Scripts/arena_boss.gd" id="90_arena"]
-[ext_resource type="PackedScene" path="res://Cenas/Bosses/boss_4.tscn" id="91_boss"]
+[ext_resource type="Script" uid="uid://cxp34em6o6qme" path="res://Scripts/arena_boss.gd" id="90_arena"]
+[ext_resource type="PackedScene" uid="uid://dextwtmpgow3d" path="res://Cenas/Bosses/boss_4.tscn" id="91_boss"]
 
 [node name="Arena_2" type="Node2D" unique_id=1190725400]
 script = ExtResource("90_arena")
 cena_boss = ExtResource("91_boss")
 posicao_boss = Vector2(800, 398)
-escala_boss = 0.7
 limite_esquerdo = 270.0
 limite_direito = 1110.0
+escala_boss = 0.7
 
 [node name="Background" type="Node2D" parent="." unique_id=2094619327]
 
@@ -47,24 +47,24 @@ position = Vector2(854, 589)
 proxima_cena = "uid://ct2gr4uebclkq"
 id_spawn_destino = "Spawn_fase3"
 
-[node name="Escada_Sobe1" parent="Elementos_Interativos" node_paths=PackedStringArray("destino") instance=ExtResource("6_escada")]
-position = Vector2(1105, 374)
-scale = Vector2(0.75, 0.5)
+[node name="Escada_Sobe1" parent="Elementos_Interativos" unique_id=342239546 node_paths=PackedStringArray("destino") instance=ExtResource("6_escada")]
+position = Vector2(1126.3167, 392.41702)
+scale = Vector2(0.75, 0.35)
 destino = NodePath("../../DestinoTopo1")
 
-[node name="Escada_Desce1" parent="Elementos_Interativos" node_paths=PackedStringArray("destino") instance=ExtResource("6_escada")]
-position = Vector2(1105, 276)
-scale = Vector2(0.75, 0.3)
+[node name="Escada_Desce1" parent="Elementos_Interativos" unique_id=299685000 node_paths=PackedStringArray("destino") instance=ExtResource("6_escada")]
+position = Vector2(1126, 327)
+scale = Vector2(0.75, 0.35)
 destino = NodePath("../../DestinoBase1")
 
-[node name="Escada_Sobe2" parent="Elementos_Interativos" node_paths=PackedStringArray("destino") instance=ExtResource("6_escada")]
-position = Vector2(205, 535)
-scale = Vector2(0.75, 0.75)
+[node name="Escada_Sobe2" parent="Elementos_Interativos" unique_id=117036039 node_paths=PackedStringArray("destino") instance=ExtResource("6_escada")]
+position = Vector2(205, 566)
+scale = Vector2(0.75, 0.5)
 destino = NodePath("../../DestinoTopo2")
 
-[node name="Escada_Desce2" parent="Elementos_Interativos" node_paths=PackedStringArray("destino") instance=ExtResource("6_escada")]
-position = Vector2(205, 396)
-scale = Vector2(0.75, 0.3)
+[node name="Escada_Desce2" parent="Elementos_Interativos" unique_id=1540280036 node_paths=PackedStringArray("destino") instance=ExtResource("6_escada")]
+position = Vector2(204.92926, 454.91843)
+scale = Vector2(0.75, 0.5)
 destino = NodePath("../../DestinoBase2")
 
 [node name="Node2D" parent="." unique_id=1561455625 instance=ExtResource("5_fwbl5")]
@@ -73,14 +73,14 @@ position = Vector2(255, 288)
 [node name="Spawn_Arena2" type="Marker2D" parent="." unique_id=242451714]
 position = Vector2(242, 288)
 
-[node name="DestinoTopo1" type="Marker2D" parent="."]
-position = Vector2(1105, 290)
+[node name="DestinoTopo1" type="Marker2D" parent="." unique_id=143987370]
+position = Vector2(1091, 286)
 
-[node name="DestinoBase1" type="Marker2D" parent="."]
-position = Vector2(1105, 410)
+[node name="DestinoBase1" type="Marker2D" parent="." unique_id=1414395977]
+position = Vector2(1086, 403)
 
-[node name="DestinoTopo2" type="Marker2D" parent="."]
-position = Vector2(205, 410)
+[node name="DestinoTopo2" type="Marker2D" parent="." unique_id=278604606]
+position = Vector2(251.1128, 406.5783)
 
-[node name="DestinoBase2" type="Marker2D" parent="."]
-position = Vector2(205, 600)
+[node name="DestinoBase2" type="Marker2D" parent="." unique_id=897605444]
+position = Vector2(250.96375, 594.59326)
