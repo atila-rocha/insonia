@@ -1,4 +1,5 @@
 [gd_scene format=4 uid="uid://ct2gr4uebclkq"]
+[ext_resource type="PackedScene" uid="uid://dj2dl1rcj3fm2" path="res://Cenas/UI_extras/menu_pausa.tscn" id="99_pausa"]
 
 [ext_resource type="Texture2D" uid="uid://cs647ebhgc1v4" path="res://Sprite/Cenário/Background da biblioteca.jpeg" id="1_7gpko"]
 [ext_resource type="TileSet" uid="uid://suh76ciy8rj8" path="res://TileSet/tile_set2.tres" id="2_x5l0n"]
@@ -217,3 +218,5 @@ position = Vector2(1730, 592)
 
 [node name="Formiga14" parent="Inimigos" unique_id=1921188865 instance=ExtResource("90_formiga")]
 position = Vector2(1608, 594)
+
+[node name="MenuPausa" parent="." instance=ExtResource("99_pausa")]

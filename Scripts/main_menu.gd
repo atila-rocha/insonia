@@ -6,6 +6,8 @@ const CENA_CONFIGURACOES := preload("res://Cenas/UI_extras/configuracoes.tscn")
 const CENA_PRIMEIRA_FASE := "res://Cenas/Fases/fase_1.tscn"
 ## Cutscene de abertura (toca ao começar um NOVO jogo, antes da primeira fase).
 const CENA_CUTSCENE_INTRO := "res://Cenas/Cutscenes/cutscene_intro.tscn"
+## Tutorial de controles e mecânicas (primeira tela de um NOVO jogo; leva à cutscene).
+const CENA_TUTORIAL := "res://Cenas/UI_extras/tutorial.tscn"
 
 # Cores padrão das telas de UI (iguais a vitoria.gd / menu_pausa).
 const COR_BORDA := Color("a8b8c8")
@@ -79,8 +81,8 @@ func _novo_jogo() -> void:
 	_comecar_novo_jogo()
 
 
-## Executa de fato o novo jogo: limpa o progresso e entra pela cutscene de
-## abertura (que leva à primeira fase).
+## Executa de fato o novo jogo: limpa o progresso e entra pelo tutorial
+## (que leva à cutscene de abertura, e ela à primeira fase).
 func _comecar_novo_jogo() -> void:
 	var config := ConfiguracoesGlobais
 	if FileAccess.file_exists(config.CAMINHO_POWER_UPS):
@@ -91,7 +93,7 @@ func _comecar_novo_jogo() -> void:
 	config.tem_pulo_duplo = false
 	config.baus_abertos.clear()
 	config.proxima_cena = ""
-	get_tree().change_scene_to_file(CENA_CUTSCENE_INTRO)
+	get_tree().change_scene_to_file(CENA_TUTORIAL)
 
 
 func _abrir_codex() -> void:

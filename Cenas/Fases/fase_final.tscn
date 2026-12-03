@@ -1,4 +1,5 @@
 [gd_scene format=4 uid="uid://cfvwyiv0cm06a"]
+[ext_resource type="PackedScene" uid="uid://dj2dl1rcj3fm2" path="res://Cenas/UI_extras/menu_pausa.tscn" id="99_pausa"]
 
 [ext_resource type="Texture2D" uid="uid://cs647ebhgc1v4" path="res://Sprite/Cenário/Background da biblioteca.jpeg" id="1_5ovgp"]
 [ext_resource type="Texture2D" uid="uid://d252p0ty0grih" path="res://Sprite/Cenário/Boss_Da_Biblioteca.jpg" id="2_jfnlt"]
@@ -62,3 +63,4 @@ position = Vector2(-104.98231, 492.20355)
 
 [node name="DestinoTopo2" type="Marker2D" parent="." unique_id=423408342]
 position = Vector2(1455.7133, 358.5818)
+[node name="MenuPausa" parent="." instance=ExtResource("99_pausa")]

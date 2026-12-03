@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://2ekifq2offlf"]
+
+[ext_resource type="Theme" uid="uid://c6fb0p3vkjlay" path="res://Assets/menu_theme.tres" id="1_tema"]
+[ext_resource type="PackedScene" uid="uid://unkqfeveojxu" path="res://Cenas/UI_extras/button.tscn" id="2_btn"]
+[ext_resource type="Script" path="res://Cenas/UI_extras/tutorial.gd" id="3_script"]
+[ext_resource type="LabelSettings" uid="uid://dl2jioq7c48px" path="res://Assets/title_label_settings.tres" id="4_titulo"]
+[ext_resource type="FontFile" uid="uid://bhdt5y57axanh" path="res://Assets/Fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="5_fonte"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_painel"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.78431374, 0.8039216, 0.8392157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78431374, 0.8039216, 0.8392157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.6039216, 0.2901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.6039216, 0.2901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.6039216, 0.2901961, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_indicador"]
+font = ExtResource("5_fonte")
+font_size = 22
+font_color = Color(0.7882353, 0.8235294, 0.84705883, 1)
+outline_size = 2
+outline_color = Color(0.043137256, 0.0627451, 0.1254902, 1)
+
+[node name="Tutorial" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_tema")
+script = ExtResource("3_script")
+
+[node name="Fundo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.85)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_tema")
+
+[node name="Painel" type="PanelContainer" parent="Centro"]
+custom_minimum_size = Vector2(700, 620)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel")
+
+[node name="Margem" type="MarginContainer" parent="Centro/Painel"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="Coluna" type="VBoxContainer" parent="Centro/Painel/Margem"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="Centro/Painel/Margem/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TUTORIAL"
+label_settings = ExtResource("4_titulo")
+horizontal_alignment = 1
+
+[node name="Pagina" type="RichTextLabel" parent="Centro/Painel/Margem/Coluna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 380)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+theme_override_fonts/normal_font = ExtResource("5_fonte")
+theme_override_font_sizes/normal_font_size = 18
+autowrap_mode = 3
+
+[node name="Indicador" type="Label" parent="Centro/Painel/Margem/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Página 1 de 4"
+label_settings = SubResource("LabelSettings_indicador")
+horizontal_alignment = 1
+
+[node name="Botoes" type="HBoxContainer" parent="Centro/Painel/Margem/Coluna"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="BtnVoltar" parent="Centro/Painel/Margem/Coluna/Botoes" instance=ExtResource("2_btn")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "VOLTAR"
+
+[node name="BtnProximo" parent="Centro/Painel/Margem/Coluna/Botoes" instance=ExtResource("2_btn")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "PRÓXIMO"

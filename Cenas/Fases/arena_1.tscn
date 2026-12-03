@@ -1,4 +1,5 @@
 [gd_scene format=4 uid="uid://d2fj2miolq56"]
+[ext_resource type="PackedScene" uid="uid://dj2dl1rcj3fm2" path="res://Cenas/UI_extras/menu_pausa.tscn" id="99_pausa"]
 
 [ext_resource type="Texture2D" uid="uid://dvoxtlbt04pe0" path="res://Sprite/Cenário/Arena do Boss Do Centro Yolanda.jpeg" id="1_e3wcl"]
 [ext_resource type="TileSet" uid="uid://suh76ciy8rj8" path="res://TileSet/tile_set2.tres" id="2_dmffa"]
@@ -70,3 +71,4 @@ position = Vector2(65, 614)
 
 [node name="Node2D" parent="." unique_id=1561455625 instance=ExtResource("6_2uc73")]
 position = Vector2(-146.12222, 507.8517)
+[node name="MenuPausa" parent="." instance=ExtResource("99_pausa")]

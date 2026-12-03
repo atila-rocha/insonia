@@ -1,4 +1,5 @@
 [gd_scene load_steps=5 format=3]
+[ext_resource type="PackedScene" uid="uid://dj2dl1rcj3fm2" path="res://Cenas/UI_extras/menu_pausa.tscn" id="99_pausa"]
 
 [ext_resource type="PackedScene" uid="uid://dsp6u1l3u0u7k" path="res://Cenas/Personagem/jogador.tscn" id="1_jogador"]
 [ext_resource type="PackedScene" path="res://Cenas/Bosses/boss_5.tscn" id="2_boss"]
@@ -48,3 +49,4 @@ offset_left = -260.0
 offset_top = -24.0
 offset_right = 260.0
 offset_bottom = 0.0
+[node name="MenuPausa" parent="." instance=ExtResource("99_pausa")]

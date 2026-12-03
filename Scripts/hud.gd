@@ -126,6 +126,15 @@ var _disponivel_sprint: bool = false
 
 
 func _ao_alterar_sprint(ativo: bool, tempo_restante: float, em_cooldown: bool, tempo_cooldown: float) -> void:
+	# Sprint ainda não desbloqueado (power-up "Corrida"): o cartão nunca
+	# aparece — mesmo na sincronização inicial da HUD, que antes mostrava
+	# "DISPONÍVEL" no início de cada fase sem o jogador ter o power-up.
+	if not ConfiguracoesGlobais.obter_sprint():
+		_disponivel_sprint = false
+		_timer_esconder_sprint.stop()
+		texto_sprint.text = "SPRINT"
+		cartao_sprint.visible = false
+		return
 	if em_cooldown:
 		texto_sprint.text = "RECARREGANDO: %d" % ceil(tempo_cooldown)
 		_timer_esconder_sprint.stop()  # não esconde enquanto está em cooldown
@@ -145,6 +154,9 @@ func _ao_alterar_sprint(ativo: bool, tempo_restante: float, em_cooldown: bool, t
 
 
 func _mostrar_sprint_disponivel() -> void:
+	if not ConfiguracoesGlobais.obter_sprint():
+		_esconder_sprint_disponivel()
+		return
 	_disponivel_sprint = true
 	texto_sprint.text = "DISPONÍVEL"
 	cartao_sprint.visible = true

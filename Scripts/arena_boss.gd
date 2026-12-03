@@ -35,6 +35,7 @@ func _ready() -> void:
 	if ConfiguracoesGlobais.chefe_foi_derrotado(scene_file_path):
 		_venceu = true
 		_trancar_porta(false)
+		_mostrar_dica_porta()
 		return
 
 	_trancar_porta(true)
@@ -101,6 +102,56 @@ func _trancar_porta(trancada: bool) -> void:
 	_porta.set_deferred("monitoring", not trancada)
 	_porta.set_process(not trancada)
 	_porta.set_process_unhandled_input(not trancada)
+
+
+## Dica exibida quando o jogador volta da tela de vitória/power-up para a
+## arena: o chefe já morreu e a porta está destrancada, então mostra para
+## onde ele deve ir. Usa a mesma paleta das telas de UI.
+const COR_FUNDO_DICA := Color("121820")
+const COR_BORDA_DICA := Color("a8b8c8")
+const COR_TEXTO_DICA := Color("d8e0e8")
+
+
+func _mostrar_dica_porta() -> void:
+	var camada := CanvasLayer.new()
+	camada.name = "DicaPorta"
+	camada.layer = 5  # acima do mundo, abaixo do menu de pausa
+	add_child(camada)
+
+	var painel := PanelContainer.new()
+	painel.name = "PainelDica"
+	var caixa := StyleBoxFlat.new()
+	caixa.bg_color = COR_FUNDO_DICA
+	caixa.border_color = COR_BORDA_DICA
+	caixa.set_border_width_all(2)
+	caixa.content_margin_left = 26
+	caixa.content_margin_right = 26
+	caixa.content_margin_top = 8
+	caixa.content_margin_bottom = 8
+	painel.add_theme_stylebox_override("panel", caixa)
+
+	var label := Label.new()
+	label.name = "TextoDica"
+	label.text = "CHEFE DERROTADO! VÁ ATÉ A PORTA PARA SEGUIR PARA A PRÓXIMA FASE"
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var fonte: Font = load("res://Assets/Fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf")
+	if fonte != null:
+		var fs := LabelSettings.new()
+		fs.font = fonte
+		fs.font_size = 20
+		fs.font_color = COR_TEXTO_DICA
+		fs.outline_size = 2
+		fs.outline_color = Color(0.043137256, 0.0627451, 0.1254902, 1)
+		label.label_settings = fs
+	painel.add_child(label)
+
+	# Barra centralizada na parte inferior da tela.
+	camada.add_child(painel)
+	painel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	painel.offset_left = -300.0
+	painel.offset_right = 300.0
+	painel.offset_top = -36.0
+	painel.offset_bottom = -10.0
 
 
 func _ligar_game_over() -> void:
